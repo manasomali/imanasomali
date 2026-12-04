@@ -160,7 +160,7 @@
         "In “Report”, in the menu, you choose the period (up to 5 years) and the habits, archived ones included, and see a summary of each one. “Periods with the goal met” counts the goal periods (weeks, months or years) of the report, from the period of creation to the current one (or the one of archiving), which counts with what has been marked so far, as in the score. Unlike the score, periods with a pause are not left out of this count. You also choose what shows: score, reward, punishment, cost, duration, note and author. Each piece of information only shows on habits with that feature on, and the note starts off.",
         "You can export:",
         [
-          "a 1080 × 1350 PNG image, good for social media, with the heat map of the period, the score and the result of each habit (when on) and the chosen information. Where the browser allows it, it goes straight to the device’s share menu; otherwise, it is downloaded. The image never has emails or notes;",
+          "a 1080 × 1350 PNG image, good for social media, with up to 5 habits: each one with its own heat map of the period, in its color, the score and the result (when on) and the chosen information. With more habits in the report, choose at most 5 to create the image. Where the browser allows it, it goes straight to the device’s share menu; otherwise, it is downloaded. The image never has emails or notes;",
           "CSV, one row per mark (habit, date, time, author, duration, cost and note), without the columns turned off or not chosen;",
           "JSON, with the settings, the marks and a summary of each period."
         ],

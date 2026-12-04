@@ -474,6 +474,7 @@
     "all_habits": "All habits, archived ones included",
     "archived_habit": "{{name}} (archived)",
     "no_habit_selected": "Choose at least one habit.",
+    "image_limit": "The report image fits at most {{max}} habits. To create it, choose up to {{max}}; the summary, CSV and JSON take them all.",
     "submit": "Show report",
     "fields": {
       "label": "Information to show",
@@ -536,6 +537,7 @@
     "export": {
       "title": "Export",
       "hint": "The image ({{width}}×{{height}}) is made for social networks and is shared or, where sharing files is not available, downloaded. CSV has one row per mark; JSON has everything in the report.",
+      "image_limit": "The image fits at most {{max}} habits, and this report has {{total}}. Choose up to {{max}} habits in the form above to create it.",
       "image": "Create image",
       "regenerate": "Create image again",
       "working": "Creating the image…",
@@ -562,8 +564,6 @@
     "image": {
       "title": "Habit report",
       "period": "{{from}} – {{to}}",
-      "less": "less",
-      "more": "more",
       "days_marked_one": "{{count}} day with marks",
       "days_marked_other": "{{count}} days with marks",
       "marks_one": "{{count}} mark",
@@ -580,8 +580,6 @@
       "limit_year": "this year: {{spend}} of {{limit}}",
       "reward": "Reward: {{text}}",
       "punishment": "Punishment: {{text}}",
-      "more_habits_one": "+{{count}} more habit",
-      "more_habits_other": "+{{count}} more habits",
       "no_habits": "No habits in this report.",
       "footer": "ethos · manasomali.com/ethos · {{date}}"
     }

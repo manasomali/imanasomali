@@ -2,11 +2,14 @@ import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import ErrorMessage from '../../components/ErrorMessage';
 import HabitSwatch from '../../components/HabitSwatch';
+import { MAX_IMAGE_HABITS } from '../../lib/export/image';
 import { PERIOD_PRESETS, checkPeriod, presetPeriod } from '../../lib/export/period';
 import styles from './styles.module.css';
 
 // Período e hábitos do relatório. Só vão para a URL (e para a API) no envio: digitar uma data
-// não busca nada a cada tecla. Sem nenhum hábito escolhido, ou com o período inválido, não envia
+// não busca nada a cada tecla. Sem nenhum hábito escolhido, ou com o período inválido, não envia.
+// Com mais hábitos marcados do que a imagem comporta, uma dica avisa o limite dela (ETH-65), sem
+// impedir o envio: o resumo, o CSV e o JSON levam todos
 export default function ReportForm({
   params,
   today,
@@ -29,6 +32,16 @@ export default function ReportForm({
   const noHabit = selected !== null && selected.length === 0;
   const errorId = `${id}-period-error`;
   const habitsErrorId = `${id}-habits-error`;
+  const imageLimitId = `${id}-image-limit`;
+  // Só os hábitos da lista: um id da URL que não existe mais não entra no relatório
+  const chosen = selected === null
+    ? habits.length
+    : habits.filter((habit) => selected.includes(habit.id)).length;
+  const overImageLimit = habitsLoaded && chosen > MAX_IMAGE_HABITS;
+  const habitsDescription = [
+    submitted && noHabit ? habitsErrorId : null,
+    overImageLimit ? imageLimitId : null,
+  ].filter(Boolean).join(' ');
 
   const choosePreset = (preset) => {
     const period = presetPeriod(preset, today);
@@ -129,10 +142,7 @@ export default function ReportForm({
         )}
       </fieldset>
 
-      <fieldset
-        className={styles.fieldset}
-        aria-describedby={submitted && noHabit ? habitsErrorId : undefined}
-      >
+      <fieldset className={styles.fieldset} aria-describedby={habitsDescription || undefined}>
         <legend className={styles.legend}>{t('report.habits')}</legend>
         <label className={styles.check}>
           <input
@@ -143,6 +153,11 @@ export default function ReportForm({
           <span className={styles.checkText}>{t('report.all_habits')}</span>
         </label>
         {habitList}
+        {overImageLimit && (
+          <p id={imageLimitId} className={styles.hint}>
+            {t('report.image_limit', { max: MAX_IMAGE_HABITS })}
+          </p>
+        )}
         {submitted && noHabit && (
           <p id={habitsErrorId} className={styles.fieldError} role="alert">
             {t('report.no_habit_selected')}

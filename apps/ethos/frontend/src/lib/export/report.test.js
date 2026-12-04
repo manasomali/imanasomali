@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { habitFixture, markFixture } from '../../test/habits';
 import { fullHabit, fullMark, progressItem, reportData } from '../../test/report';
 import { ALL_OPTIONS, DEFAULT_OPTIONS } from './options';
-import { buildReport, habitsPerDay } from './report';
+import { buildReport } from './report';
 
 const TODAY = '2026-03-20';
 
@@ -201,31 +201,5 @@ describe('buildReport', () => {
         today: TODAY,
       }).habits[0].cost.latestLimit,
     ).toBeNull();
-  });
-
-  it('counts the habits marked on each day', () => {
-    const report = buildReport(
-      reportData({
-        habits: [
-          progressItem(habitFixture({ id: 1 }), {
-            marks: [markFixture({ id: 1, marked_at: '2026-03-02T15:00:00Z' })],
-          }),
-          progressItem(habitFixture({ id: 2 }), {
-            marks: [
-              markFixture({ id: 2, habit_id: 2, marked_at: '2026-03-02T16:00:00Z' }),
-              markFixture({ id: 3, habit_id: 2, marked_at: '2026-03-02T17:00:00Z' }),
-              markFixture({ id: 4, habit_id: 2, marked_at: '2026-03-03T17:00:00Z' }),
-            ],
-          }),
-        ],
-      }),
-      DEFAULT_OPTIONS,
-      { today: TODAY },
-    );
-
-    expect([...habitsPerDay(report)]).toEqual([
-      ['2026-03-02', 2],
-      ['2026-03-03', 1],
-    ]);
   });
 });

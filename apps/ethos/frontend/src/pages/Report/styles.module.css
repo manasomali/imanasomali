@@ -247,6 +247,13 @@
   display: none;
 }
 
+/* Limite de hábitos da imagem (ETH-65) */
+.notice {
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--fg);
+  font-weight: 700;
+}
+
 .preview {
   display: grid;
   gap: 0.75rem;

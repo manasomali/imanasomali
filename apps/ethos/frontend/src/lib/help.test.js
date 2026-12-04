@@ -5,6 +5,7 @@ import { readFrontendFile } from '../test/files';
 import { translations } from '../test/i18n';
 import { COST_WARNING_PERCENT, DEFAULT_HOUR, formatHour, weeklyPaceStart } from './alerts';
 import { MIN_COLOR_CONTRAST } from './customColor';
+import { MAX_IMAGE_HABITS } from './export/image';
 import { weekdayNames } from './format';
 import { DEFAULT_SCORE_THRESHOLD, MAX_MARKS_PER_DAY, PERIOD_DAYS } from './habitForm';
 import { HELP_FALLBACK_LANGUAGE, HELP_LINKS, HELP_SECTIONS, loadHelp } from './help';
@@ -271,6 +272,20 @@ describe('help texts versus the code', () => {
       expect(citesNumber(sharing, guests)).toBe(true);
       expect(citesNumber(sharing, invites)).toBe(true);
       expect(citesNumber(sharing, shared)).toBe(true);
+    }
+  });
+
+  it('the habits per report image (ETH-65), the number computed in image.js', () => {
+    // A seção também cita "5 anos": confere as frases da imagem, não só o número
+    const phrases = {
+      pt: [`com até ${MAX_IMAGE_HABITS} hábitos`, `escolha no máximo ${MAX_IMAGE_HABITS} para gerar a imagem`],
+      en: [`with up to ${MAX_IMAGE_HABITS} habits`, `choose at most ${MAX_IMAGE_HABITS} to create the image`],
+    };
+
+    expect(Object.keys(phrases).sort()).toEqual([...LANGUAGES].sort());
+    for (const language of LANGUAGES) {
+      const report = sectionText(language, 'report');
+      for (const phrase of phrases[language]) expect(report).toContain(phrase);
     }
   });
 

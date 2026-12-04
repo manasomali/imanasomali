@@ -202,7 +202,7 @@ o produto server para monitorar certo "habitos" no decorrer do tempo, a pagina p
 ### relatório e export
 - tudo gerado no navegador
 - formato principal: imagem para postar em redes sociais, compartilhada pela Web Share API (`navigator.share` com arquivo). onde não houver suporte, baixa o PNG
-- imagem: 1080×1350 (retrato, bom para redes sociais), gerada em `<canvas>` sem lib. traz o mapa de calor do período, a pontuação e o sucesso/falha de cada hábito (quando a pontuação está ligada) e as informações escolhidas pelo usuário
+- imagem: 1080×1350 (retrato, bom para redes sociais), gerada em `<canvas>` sem lib. traz, para cada hábito, o mapa de calor dele no período (na cor do hábito), a pontuação e o sucesso/falha (quando a pontuação está ligada) e as informações escolhidas pelo usuário. comporta até 5 hábitos (ETH-65); com mais no relatório, a tela pede para escolher no máximo 5 para gerar a imagem
 - também exporta CSV e JSON:
   - CSV: uma linha por marcação, com as colunas hábito, data, horário, autor, duração, custo e observação. colunas de recursos desligados ou não escolhidos saem do arquivo. células que começam com `=`, `+`, `-` ou `@` recebem um `'` na frente, para o Excel não executar fórmula
   - JSON: `{ "version", "generated_at", "period": {from, to}, "habits": [{ configuração, "marks": [...], "periods": [resumo de cada período] }] }`, com o schema documentado em `apps/ethos/frontend/src/lib/export/schema.md`

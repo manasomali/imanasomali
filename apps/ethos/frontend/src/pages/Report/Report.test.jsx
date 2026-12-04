@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { configure, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { HttpResponse, http } from 'msw';
+import { MAX_IMAGE_HABITS } from '../../lib/export/image';
 import { axe } from '../../test/axe';
 import { habitFixture, mockHabitsApi } from '../../test/habits';
 import {
@@ -308,6 +309,69 @@ describe('report screen', () => {
     await user.click(screen.getByRole('button', { name: 'Create image' }));
 
     expect(await screen.findByText('Could not create the image in this browser.')).toBeTruthy();
+  });
+
+  it(`asks for at most ${MAX_IMAGE_HABITS} habits to create the image`, async () => {
+    const max = MAX_IMAGE_HABITS;
+    const many = Array.from({ length: max + 1 }, (_, index) =>
+      habitFixture({ id: index + 1, name: `Habit ${index + 1}`, code: null }),
+    );
+    server.use(http.get(api('/me'), () => HttpResponse.json(meFixture())));
+    mockHabitsApi({ habits: many });
+    const progress = mockProgressApi({
+      items: many.map((habit) => {
+        const value = progressItem(habit);
+        delete value.marks;
+        return value;
+      }),
+    });
+    const user = userEvent.setup();
+    const { container } = renderApp('/relatorio');
+    await findSummary(`Habit ${max + 1}`);
+
+    const formHint = `The report image fits at most ${max} habits. To create it, choose up to ${max}; the summary, CSV and JSON take them all.`;
+    const notice = `The image fits at most ${max} habits, and this report has ${max + 1}. Choose up to ${max} habits in the form above to create it.`;
+    const describedBy = (element) =>
+      element.getAttribute('aria-describedby')?.split(' ').map((id) => document.getElementById(id).textContent);
+    const create = screen.getByRole('button', { name: 'Create image' });
+    expect(create.disabled).toBe(true);
+    expect(describedBy(create)).toEqual([notice]);
+    // O resumo, o CSV e o JSON continuam com todos
+    expect(screen.getByRole('button', { name: 'Download CSV' }).disabled).toBe(false);
+    expect(screen.getByRole('button', { name: 'Download JSON' }).disabled).toBe(false);
+    expect(describedBy(screen.getByRole('group', { name: 'Habits' }))).toEqual([formHint]);
+    expect(await axe(container)).toHaveNoViolations();
+
+    // Um a menos: a dica do formulário some e, com o relatório novo, a imagem volta a ser gerada
+    await user.click(screen.getByRole('checkbox', { name: `Habit ${max + 1}` }));
+    expect(screen.queryByText(formHint)).toBeNull();
+    expect(screen.getByRole('group', { name: 'Habits' }).getAttribute('aria-describedby')).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Show report' }));
+
+    await waitFor(() => expect(screen.queryByText(notice)).toBeNull());
+    expect(progress.at(-1).habit_ids).toEqual(many.slice(0, max).map((habit) => habit.id));
+    expect(screen.getByRole('button', { name: 'Create image' }).disabled).toBe(false);
+    expect(screen.getByRole('button', { name: 'Create image' }).getAttribute('aria-describedby')).toBeNull();
+  });
+
+  it('sends a report with more habits than the image fits', async () => {
+    const many = Array.from({ length: MAX_IMAGE_HABITS + 1 }, (_, index) =>
+      habitFixture({ id: index + 1, name: `Habit ${index + 1}`, code: null }),
+    );
+    server.use(http.get(api('/me'), () => HttpResponse.json(meFixture())));
+    mockHabitsApi({ habits: many });
+    const progress = mockProgressApi({ items: [] });
+    const user = userEvent.setup();
+    renderApp('/relatorio?habit_id=1');
+    await waitFor(() => expect(progress).toHaveLength(1));
+
+    // Escolher todos de novo só mostra a dica: o envio continua
+    await user.click(screen.getByRole('checkbox', { name: 'All habits, archived ones included' }));
+    expect(screen.getByText(/The report image fits at most/)).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: 'Show report' }));
+
+    await waitFor(() => expect(progress).toHaveLength(2));
+    expect(progress[1].habit_ids).toEqual([]);
   });
 
   it('exports everything, archived habits and all time included', async () => {
