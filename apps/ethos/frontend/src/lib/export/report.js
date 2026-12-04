@@ -126,12 +126,3 @@ export function buildReport(data, options, { today }) {
     habits: data.habits.map((item) => buildHabit(item, normalized, data, today)),
   };
 }
-
-/** Quantos hábitos do relatório têm marcação em cada dia: Map dia → número de hábitos. */
-export function habitsPerDay(report) {
-  const result = new Map();
-  for (const item of report.habits) {
-    for (const date of item.days.keys()) result.set(date, (result.get(date) ?? 0) + 1);
-  }
-  return result;
-}

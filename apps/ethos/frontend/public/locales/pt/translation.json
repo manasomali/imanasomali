@@ -474,6 +474,7 @@
     "all_habits": "Todos os hábitos, inclusive os arquivados",
     "archived_habit": "{{name}} (arquivado)",
     "no_habit_selected": "Escolha pelo menos um hábito.",
+    "image_limit": "A imagem do relatório comporta no máximo {{max}} hábitos. Para gerá-la, escolha até {{max}}; o resumo, o CSV e o JSON levam todos.",
     "submit": "Mostrar relatório",
     "fields": {
       "label": "Informações exibidas",
@@ -536,6 +537,7 @@
     "export": {
       "title": "Exportar",
       "hint": "A imagem ({{width}}×{{height}}) é feita para redes sociais e é compartilhada ou, onde o navegador não compartilha arquivos, baixada. O CSV tem uma linha por marcação; o JSON tem tudo o que está no relatório.",
+      "image_limit": "A imagem comporta no máximo {{max}} hábitos, e este relatório tem {{total}}. Escolha até {{max}} hábitos no formulário acima para gerar a imagem.",
       "image": "Gerar imagem",
       "regenerate": "Gerar a imagem de novo",
       "working": "Gerando a imagem…",
@@ -562,8 +564,6 @@
     "image": {
       "title": "Relatório de hábitos",
       "period": "{{from}} – {{to}}",
-      "less": "menos",
-      "more": "mais",
       "days_marked_one": "{{count}} dia com marcação",
       "days_marked_other": "{{count}} dias com marcação",
       "marks_one": "{{count}} marcação",
@@ -580,8 +580,6 @@
       "limit_year": "neste ano: {{spend}} de {{limit}}",
       "reward": "Recompensa: {{text}}",
       "punishment": "Punição: {{text}}",
-      "more_habits_one": "+{{count}} hábito",
-      "more_habits_other": "+{{count}} hábitos",
       "no_habits": "Nenhum hábito neste relatório.",
       "footer": "ethos · manasomali.com/ethos · {{date}}"
     }

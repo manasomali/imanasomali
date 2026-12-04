@@ -160,7 +160,7 @@
         "Em “Relatório”, no menu, você escolhe o período (até 5 anos) e os hábitos, inclusive os arquivados, e vê o resumo de cada um. Em “Períodos com a meta cumprida”, contam os períodos da meta (semanas, meses ou anos) do relatório, do período da criação até o atual (ou o do arquivamento), que entra com o que já foi marcado, como na pontuação. Ao contrário da pontuação, os períodos com pausa não saem dessa conta. Também escolhe o que aparece: pontuação, recompensa, punição, custo, duração, observação e autor. Cada informação só aparece nos hábitos com o recurso ligado, e a observação começa desligada.",
         "Dá para exportar:",
         [
-          "imagem PNG de 1080 × 1350, boa para redes sociais, com o mapa de calor do período, a pontuação e o resultado de cada hábito (quando ligados) e as informações escolhidas. Onde o navegador permite, ela vai direto para o compartilhamento do aparelho; senão, é baixada. A imagem nunca traz emails nem observações;",
+          "imagem PNG de 1080 × 1350, boa para redes sociais, com até 5 hábitos: cada um com o seu mapa de calor do período, na cor dele, a pontuação e o resultado (quando ligados) e as informações escolhidas. Com mais hábitos no relatório, escolha no máximo 5 para gerar a imagem. Onde o navegador permite, ela vai direto para o compartilhamento do aparelho; senão, é baixada. A imagem nunca traz emails nem observações;",
           "CSV, uma linha por marcação (hábito, data, horário, autor, duração, custo e observação), sem as colunas desligadas ou não escolhidas;",
           "JSON, com a configuração, as marcações e o resumo de cada período."
         ],

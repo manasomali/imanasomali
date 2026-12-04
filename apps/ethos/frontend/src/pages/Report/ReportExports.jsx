@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FiDownload, FiImage, FiShare2 } from 'react-icons/fi';
 import { csvFile, jsonFile } from '../../lib/export/files';
-import { IMAGE_HEIGHT, IMAGE_WIDTH, renderReportImage } from '../../lib/export/image';
+import { IMAGE_HEIGHT, IMAGE_WIDTH, MAX_IMAGE_HABITS, renderReportImage } from '../../lib/export/image';
 import { canShareFile, downloadBlob, shareOrDownload } from '../../lib/export/share';
 import { watchSystemTheme } from '../../lib/theme';
 import { today } from '../../lib/time';
@@ -29,14 +29,18 @@ function useThemeVersion() {
 
 // Exports do relatório. A imagem é gerada antes ("Gerar imagem", com prévia) e só depois
 // compartilhada: o navigator.share exige um gesto recente, e gerar leva um tempo. Mudar o relatório,
-// as informações, o idioma ou o tema descarta a imagem pronta. CSV e JSON baixam direto
+// as informações, o idioma ou o tema descarta a imagem pronta. A imagem comporta até
+// MAX_IMAGE_HABITS hábitos (ETH-65): com mais, o botão fica desabilitado e um aviso pede para
+// escolher menos. CSV e JSON baixam direto, com todos os hábitos
 export default function ReportExports({ report }) {
   const { t, i18n } = useTranslation();
   const language = i18n.resolvedLanguage;
   const themeVersion = useThemeVersion();
+  const limitId = useId();
   const [image, setImage] = useState(null);
   const [status, setStatus] = useState(null);
   const [working, setWorking] = useState(false);
+  const tooManyHabits = report.habits.length > MAX_IMAGE_HABITS;
   // A imagem vale para este relatório (objeto refeito a cada mudança), idioma e tema
   const fresh = image && image.report === report && image.language === language
     && image.themeVersion === themeVersion;
@@ -80,8 +84,19 @@ export default function ReportExports({ report }) {
         {t('report.export.title')}
       </h3>
       <p className={styles.hint}>{t('report.export.hint', { width: IMAGE_WIDTH, height: IMAGE_HEIGHT })}</p>
+      {tooManyHabits && (
+        <p id={limitId} className={styles.notice}>
+          {t('report.export.image_limit', { max: MAX_IMAGE_HABITS, total: report.habits.length })}
+        </p>
+      )}
       <div className={styles.buttons}>
-        <button type="button" className={styles.primary} onClick={generate} disabled={working}>
+        <button
+          type="button"
+          className={styles.primary}
+          onClick={generate}
+          disabled={working || tooManyHabits}
+          aria-describedby={tooManyHabits ? limitId : undefined}
+        >
           <FiImage aria-hidden size={ICON_SIZE} />
           {fresh ? t('report.export.regenerate') : t('report.export.image')}
         </button>

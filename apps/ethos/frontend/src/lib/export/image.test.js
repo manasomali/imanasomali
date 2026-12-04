@@ -14,6 +14,7 @@ import { addDays } from '../time';
 import {
   IMAGE_HEIGHT,
   IMAGE_WIDTH,
+  MAX_IMAGE_HABITS,
   drawReport,
   fitText,
   readImageTheme,
@@ -21,6 +22,7 @@ import {
   wrapSegments,
 } from './image';
 import { ALL_OPTIONS } from './options';
+import { daysBetween } from './period';
 import { buildReport } from './report';
 
 // O jsdom não tem canvas: drawReport recebe um contexto 2D falso (fakeContext), que mede o texto
@@ -76,6 +78,21 @@ const allText = ({ texts }) => texts.map((text) => text.text).join('\n');
 
 const fontSize = (text) => Number(/(\d+(?:\.\d+)?)px/.exec(text.font)[1]);
 
+/** Quadrados do mapa de calor de cada hábito: depois do fundo, `days` por hábito, na ordem. */
+function habitMaps({ rects }, habits, days) {
+  return Array.from({ length: habits }, (_, index) => rects.slice(1 + index * days, 1 + (index + 1) * days));
+}
+
+/** Retângulo que cobre os quadrados. */
+function bounds(cells) {
+  return {
+    left: Math.min(...cells.map((cell) => cell.x)),
+    right: Math.max(...cells.map((cell) => cell.x + cell.width)),
+    top: Math.min(...cells.map((cell) => cell.y)),
+    bottom: Math.max(...cells.map((cell) => cell.y + cell.height)),
+  };
+}
+
 /**
  * Margens do conteúdo: em cima, até a tinta mais alta (linha de base − `ascent` × o tamanho da
  * fonte); embaixo, da tinta mais baixa (linha de base + `descent` × o tamanho) até a borda. Os
@@ -123,7 +140,6 @@ describe('report image', () => {
     expect(text).toContain('Habit report');
     expect(text).toContain('Mar 1, 2026 – Mar 31, 2026');
     expect(text).toContain('RUN · Running');
-    expect(text).toContain('2 days with marks');
     expect(text).toContain('score 80/100');
     expect(text).toContain('Success');
     expect(text).toContain('spent 25.00');
@@ -133,13 +149,90 @@ describe('report image', () => {
     expect(text).toContain('Punishment: Run 5 km');
     expect(text).toContain('goal met in 0 of 1 periods');
     expect(text).toContain('Mar 20, 2026');
+    // Uma marcação por dia: os dias com marcação não repetem o número das marcações
+    expect(text).not.toContain('days with marks');
     // Nada de emails nem observações
     expect(text).not.toContain('@');
     expect(text).not.toContain('Good run');
-    // Um quadrado por dia de março (e mais um com a cor nos 2 dias marcados), mais a legenda
-    const cells = fake.rects.filter((rect) => rect.width === rect.height && rect.width < 40);
-    expect(cells.length).toBe(31 + 2 + 5 + 4);
+    // Um quadrado por dia de março, sem legenda: os 2 dias marcados na cor do hábito
+    const theme = imageTheme();
+    const cells = fake.rects.slice(1);
+    expect(cells).toHaveLength(31);
+    expect(cells.filter((cell) => cell.color === theme.habits.teal)).toHaveLength(2);
+    expect(cells.filter((cell) => cell.color === theme.colors.surface)).toHaveLength(29);
+    expect(fake.rects.every((rect) => rect.alpha === 1)).toBe(true);
     expectInside(fake);
+  });
+
+  it('gives each habit its own heat map, in its color', () => {
+    const theme = imageTheme();
+    const colors = ['teal', 'blue', '#0a1b2c'];
+    const habits = colors.map((color, index) =>
+      progressItem(fullHabit({ id: index + 1, name: `Habit ${index + 1}`, code: null, color }), {
+        // Hábito 1 marcado no dia 1, hábito 2 no dia 2, hábito 3 no dia 3 e todos no dia 10
+        marks: [index + 1, 10].map((day, k) =>
+          markFixture({ id: index * 10 + k + 1, habit_id: index + 1, marked_at: `2026-03-${String(day).padStart(2, '0')}T15:00:00Z` }),
+        ),
+      }),
+    );
+    const report = buildReport(reportData({ habits }), ALL_OPTIONS, { today: TODAY });
+    const fake = draw(report);
+    const maps = habitMaps(fake, 3, 31);
+    const expected = [theme.habits.teal, theme.habits.blue, '#0a1b2c'];
+
+    expect(fake.rects).toHaveLength(1 + 3 * 31);
+    maps.forEach((cells, index) => {
+      const marked = cells.flatMap((cell, day) => (cell.color === expected[index] ? [day + 1] : []));
+      expect(marked, `Habit ${index + 1}`).toEqual([index + 1, 10]);
+      expect(cells.filter((cell) => cell.color === theme.colors.surface)).toHaveLength(29);
+    });
+    // Nenhum quadrado na cor do texto (o mapa único e cinza de antes)
+    expect(fake.rects.some((rect) => rect.color === theme.colors.fg)).toBe(false);
+    // Cada mapa embaixo do título do seu hábito e acima do título do próximo
+    const titles = [1, 2, 3].map((id) => fake.texts.find((text) => text.text === `Habit ${id}`));
+    maps.forEach((cells, index) => {
+      const box = bounds(cells);
+      expect(box.top).toBeGreaterThan(titles[index].y);
+      if (index < 2) expect(box.bottom).toBeLessThan(titles[index + 1].y - fontSize(titles[index + 1]));
+    });
+    expectInside(fake);
+  });
+
+  it('shows the days with marks when there is more than one mark a day', () => {
+    const marks = ['15:00', '16:00', '17:00'].map((time, index) =>
+      markFixture({ id: index + 1, marked_at: `2026-03-02T${time}:00Z` }),
+    );
+    const report = buildReport(
+      reportData({ habits: [progressItem(fullHabit(), { marks })] }),
+      ALL_OPTIONS,
+      { today: TODAY },
+    );
+    const text = allText(draw(report));
+
+    expect(text).toContain('3 marks · 1 day with marks');
+  });
+
+  it('puts the numbers beside a short heat map and below a long one', () => {
+    const numbers = (fake) => fake.texts.find((text) => text.text.startsWith('2 marks'));
+
+    // Março: mapa estreito, números à direita dele, a partir do topo do mapa
+    const month = draw(fullReport());
+    const monthMap = bounds(month.rects.slice(1));
+    expect(numbers(month).x).toBeGreaterThan(monthMap.right);
+    expect(numbers(month).y).toBeGreaterThan(monthMap.top);
+    expect(numbers(month).y).toBeLessThan(monthMap.bottom);
+
+    // Um ano: mapa na largura toda, números embaixo, alinhados com ele
+    const habits = [
+      progressItem(fullHabit(), {
+        marks: [fullMark({ id: 1, marked_at: '2025-02-03T15:00:00Z' }), fullMark({ id: 2, marked_at: '2025-06-05T15:00:00Z' })],
+      }),
+    ];
+    const year = draw(buildReport(reportData({ from: '2025-01-01', to: '2025-12-31', habits }), ALL_OPTIONS, { today: TODAY }));
+    const yearMap = bounds(year.rects.slice(1));
+    expect(yearMap.right - yearMap.left).toBeGreaterThan(800);
+    expect(numbers(year).x).toBe(yearMap.left);
+    expect(numbers(year).y - fontSize(numbers(year))).toBeGreaterThan(yearMap.bottom);
   });
 
   it('paints a custom color (ETH-49) as it is', () => {
@@ -193,7 +286,10 @@ describe('report image', () => {
     expect(text).toContain('Relatório de hábitos');
     expect(text).toContain('1 de mar. de 2026 – 31 de mar. de 2026');
     expect(text).toContain('gasto 25,00');
+    expect(text).toContain('neste mês: 25,00 de 20,00');
     expect(text).toContain('Sucesso');
+    // Ao lado do mapa a coluna é estreita: os números quebram em mais linhas, sem corte
+    expect(fake.texts.some((line) => line.text.endsWith('…'))).toBe(false);
     expectInside(fake);
   });
 
@@ -247,12 +343,32 @@ describe('report image', () => {
     expect(Math.abs(top - bottom)).toBeLessThanOrEqual(2);
   });
 
-  it('does not break with 10 habits and a whole year of marks', () => {
-    const habits = Array.from({ length: 10 }, (_, index) => {
+  it('keeps cells of 18 px before the largest font, and goes below only when numbers would be cut', () => {
+    const habits = Array.from({ length: MAX_IMAGE_HABITS }, (_, index) =>
+      progressItem(fullHabit({ id: index + 1 }), { marks: [] }),
+    );
+    const cell = (from, to) =>
+      draw(buildReport(reportData({ from, to, habits }), ALL_OPTIONS, { today: TODAY })).rects[1];
+
+    // Um mês: com células de 12 px a letra seria a maior, mas o mapa fica com 18 px (15 + 3 de espaço)
+    expect(cell('2026-03-01', '2026-03-31').width).toBe(15);
+    // Um ano: com 17 px (o que a largura deixa), os números perderiam linhas; o mapa desce a 12
+    expect(cell('2025-01-01', '2025-12-31').width).toBe(10);
+  });
+
+  it('fits 5 habits: the number is computed from the layout', () => {
+    // Se o layout mudar, o número muda junto na tela e nos textos; a ajuda (help.test.js) confere
+    expect(MAX_IMAGE_HABITS).toBe(5);
+  });
+
+  it(`does not break with ${MAX_IMAGE_HABITS} habits and a whole year of marks`, () => {
+    const theme = imageTheme();
+    const habits = Array.from({ length: MAX_IMAGE_HABITS }, (_, index) => {
       const id = index + 1;
       const marks = [];
       for (let day = '2025-01-01', n = 0; day <= '2025-12-31'; day = addDays(day, 1), n += 1) {
-        // Hábitos com várias marcações por dia em dias alternados
+        // Várias marcações por dia em dias alternados; o hábito 1 sem marcação aos domingos
+        if (id === 1 && n % 7 === 4) continue;
         for (let k = 0; k < (n % 2 === 0 ? 3 : 1); k += 1) {
           marks.push(markFixture({ id: id * 10_000 + n * 3 + k, habit_id: id, marked_at: `${day}T15:0${k}:00Z` }));
         }
@@ -267,12 +383,16 @@ describe('report image', () => {
     const elapsed = performance.now() - started;
 
     // 183 dias pares com 3 marcações e 182 ímpares com 1
-    expect(report.habits.every((item) => item.marks.length === 731)).toBe(true);
-    // Todos os 10 hábitos cabem, sem "+N"
-    for (let id = 1; id <= 10; id += 1) expect(allText(fake)).toContain(`Habit number ${id}`);
-    expect(allText(fake)).not.toMatch(/\+\d+ more/);
-    // 365 dias (cada um com fundo e cor), sem uma chamada por marcação
-    expect(fake.calls.fillRect).toBeLessThan(365 * 2 + 20);
+    expect(report.habits[1].marks).toHaveLength(731);
+    for (let id = 1; id <= MAX_IMAGE_HABITS; id += 1) expect(allText(fake)).toContain(`Habit number ${id}`);
+    // Um quadrado por dia e por hábito, sem uma chamada por marcação
+    expect(fake.calls.fillRect).toBe(1 + 365 * MAX_IMAGE_HABITS);
+    const maps = habitMaps(fake, MAX_IMAGE_HABITS, 365);
+    maps.forEach((cells, index) => {
+      const color = theme.habits[HABIT_COLORS[index]];
+      // O hábito 1 tem os domingos (52) vazios; os outros, o ano todo marcado
+      expect(cells.filter((cell) => cell.color === color)).toHaveLength(index === 0 ? 365 - 52 : 365);
+    });
     expectInside(fake);
     // Centrado ou não, nunca com margens menores que as do encaixe
     const { top, bottom } = margins(fake);
@@ -282,21 +402,66 @@ describe('report image', () => {
     expect(elapsed).toBeLessThan(5_000);
   });
 
-  it('summarizes the habits that do not fit and draws 5 years', () => {
-    const habits = Array.from({ length: 40 }, (_, index) =>
-      progressItem(fullHabit({ id: index + 1, name: `Habit ${index + 1}` }), { marks: [] }),
+  // 1 dia, 1 semana, 1 mês, 1 trimestre, 1 ano, 17 meses (as células batem no mínimo de 12 px pela
+  // largura: o mapa mais alto possível) e 5 anos
+  it.each([
+    ['2026-03-20', '2026-03-20'],
+    ['2026-03-15', '2026-03-21'],
+    ['2026-03-01', '2026-03-31'],
+    ['2026-01-01', '2026-03-31'],
+    ['2025-01-01', '2025-12-31'],
+    ['2025-01-01', '2026-05-31'],
+    ['2021-03-21', '2026-03-20'],
+  ])(`fits ${MAX_IMAGE_HABITS} habits whole from %s to %s`, (from, to) => {
+    const long = 'A very long habit name that goes on and on '.repeat(3);
+    const habits = Array.from({ length: MAX_IMAGE_HABITS }, (_, index) =>
+      progressItem(fullHabit({ id: index + 1, code: `H${index + 1}`, name: long, reward: long, punishment: long }), {
+        marks: [fullMark({ id: index + 1, habit_id: index + 1, marked_at: `${from}T15:00:00Z` })],
+      }),
     );
-    const report = buildReport(reportData({ from: '2021-01-01', to: '2025-12-31', habits }), ALL_OPTIONS, {
-      today: TODAY,
-    });
-    const fake = draw(report);
+    const fake = draw(buildReport(reportData({ from, to, habits }), ALL_OPTIONS, { today: TODAY }));
+    const days = daysBetween(from, to) + 1;
 
-    expect(allText(fake)).toMatch(/\+\d+ more habits/);
-    expect(allText(fake)).toContain('Habit 1');
-    expect(allText(fake)).not.toContain('Habit 40');
+    // Todos os hábitos, com o mapa inteiro de cada um
+    expect(fake.rects).toHaveLength(1 + MAX_IMAGE_HABITS * days);
+    const titles = fake.texts.filter((text) => /^H\d · /.test(text.text));
+    expect(titles.map((title) => title.text.slice(0, 2))).toEqual(habits.map((_, index) => `H${index + 1}`));
+    // Os textos descem na ordem em que são desenhados: nada sobe sobre o anterior
+    for (let index = 1; index < fake.texts.length; index += 1) {
+      expect(fake.texts[index].y, fake.texts[index].text).toBeGreaterThan(fake.texts[index - 1].y);
+    }
+    // Cada mapa entre o título do seu hábito e o título do próximo (ou o rodapé), nas margens
+    const footer = fake.texts.at(-1);
+    habitMaps(fake, MAX_IMAGE_HABITS, days).forEach((cells, index) => {
+      const box = bounds(cells);
+      const next = titles[index + 1] ?? footer;
+      expect(box.top).toBeGreaterThan(titles[index].y);
+      expect(box.bottom).toBeLessThan(next.y - fontSize(next));
+      expect(box.left).toBeGreaterThanOrEqual(72);
+      expect(box.right).toBeLessThanOrEqual(IMAGE_WIDTH - 72);
+    });
     expectInside(fake);
-    // Ocupa a área toda: sem deslocamento, marca no topo e rodapé no pé, como antes
-    expect(margins(fake)).toEqual({ top: 72, bottom: 52 });
+    const { top, bottom } = margins(fake);
+    expect(top).toBeGreaterThanOrEqual(72);
+    expect(bottom).toBeGreaterThanOrEqual(52);
+  });
+
+  it(`refuses more than ${MAX_IMAGE_HABITS} habits`, async () => {
+    const habits = Array.from({ length: MAX_IMAGE_HABITS + 1 }, (_, index) =>
+      progressItem(fullHabit({ id: index + 1 }), { marks: [] }),
+    );
+    const report = buildReport(reportData({ habits }), ALL_OPTIONS, { today: TODAY });
+    const fake = fakeContext();
+
+    expect(() => drawReport(fake.ctx, report, { t: en, language: 'en', theme: imageTheme(), today: TODAY })).toThrow(
+      `no máximo ${MAX_IMAGE_HABITS} hábitos`,
+    );
+    // Nada desenhado
+    expect(fake.calls.fillRect).toBe(0);
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(fakeContext().ctx);
+    await expect(
+      renderReportImage(report, { t: en, language: 'en', today: TODAY, theme: imageTheme() }),
+    ).rejects.toThrow('hábitos');
   });
 });
 
