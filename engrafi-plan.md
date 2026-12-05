@@ -310,7 +310,7 @@ o login é o imago, a conta única do `manasomali.com`, descrito no `imago-plan.
 - banners: como no ethos
 
 ## planejamento a longo prazo
-- integração com um catálogo externo (TMDB): pôster, sinopse, títulos em pt e en e menos obras duplicadas
+- integração com um catálogo externo (TMDB): pôster, sinopse, títulos em pt e en e menos obras duplicadas. entra depois do go-live (ver "pontos em aberto")
 - nota ou avaliação por membro
 - quem estava presente e quem dormiu em cada sessão
 - outros prêmios (Globo de Ouro, Cannes) e outros locais (festival, avião, casa de amigos)
@@ -434,7 +434,8 @@ apps/engrafi/
 - idempotente: chamar de novo, ou para um id que o engrafi não conhece, responde 200
 
 ## pontos em aberto
-- **catálogo próprio ou TMDB desde o início**: o plano começa com catálogo próprio (sem chave de API, sem dependência externa, aceita "BBB 2023"). o TMDB evitaria duplicatas e daria pôsteres, mas exige chave, atribuição e licença comercial se o app tiver ads ou planos pagos
+nenhum. o que estava aqui foi decidido:
+- **catálogo próprio ou TMDB** (decidido em 2026-12-05): catálogo próprio agora, TMDB depois do go-live. o engrafi entra no ar com o catálogo próprio (sem chave de API, sem dependência externa, aceita "BBB 2023"). o TMDB vem depois, como trabalho à parte: evita duplicatas e dá pôsteres, mas exige chave, atribuição e licença comercial se o app tiver ads ou planos pagos. nada do catálogo próprio pode impedir a entrada dele: o id do TMDB nas obras globais entra depois, numa migração aditiva
 
 ## riscos aceitos
 - os riscos do login (código no chute, admin sem segundo fator, imago como ponto único de falha, exclusão não atômica entre os bancos, teto de email compartilhado) estão no `imago-plan.md`
