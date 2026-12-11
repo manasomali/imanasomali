@@ -192,7 +192,7 @@ function CatPlayground() {
           [n.topBottom, dim(39.5, 27), 4],
           [n.side, dim(27, 27), 2],
           [n.houseCleat, dim(39.5, 3.5), 2],
-          [n.spacer, dim(36, 3), 2],
+          [n.spacer, dim(38, 3), 2],
         ]}
       />
       <h3>{c.parts.rails}</h3>
@@ -203,7 +203,7 @@ function CatPlayground() {
         rows={[
           [n.rail, `${dim(220, 5)}, ${c.parts.railCut}`, 5],
           [n.spareBacks, `${num(30)} × ${num(7)} / ${dim(10, 7)}`, `${num(1)} / ${num(3)}`],
-          [n.spareSpacer, dim(36, 3), 1],
+          [n.spareSpacer, dim(38, 3), 1],
           [n.spareCleats, `${num(3.5)} cm ${c.parts.width}`, 5],
         ]}
       />
@@ -269,6 +269,8 @@ function CatPlayground() {
           c.steps.blocks.results[index],
         ])}
       />
+      <h3>{c.steps.trim.title}</h3>
+      <p>{c.steps.trim.text}</p>
       <h3>{c.steps.bevelZone.title}</h3>
       <DataTable
         label={c.steps.bevelZone.title}
