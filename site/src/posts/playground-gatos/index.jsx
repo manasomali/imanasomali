@@ -20,6 +20,7 @@ import loose from './photos/modulo-solto.webp';
 import corner from './photos/canto.webp';
 import catDoor from './photos/gato-porta.webp';
 import catTest from './photos/gato-teste.webp';
+import cutPlanPdf from './plano-de-corte-marcenaria.pdf';
 import styles from './styles.module.css';
 
 // Photos of the finished wall. `key` names the alt text and caption in
@@ -217,6 +218,12 @@ function CatPlayground() {
 
       {sectionTitle('plan')}
       <p>{c.plan.intro}</p>
+      <p>
+        {c.plan.pdf.before}
+        {' '}
+        <Link href={cutPlanPdf} type="application/pdf">{c.plan.pdf.link}</Link>
+        {c.plan.pdf.after}
+      </p>
       <Figure
         wide
         label={c.diagrams.plan.title}

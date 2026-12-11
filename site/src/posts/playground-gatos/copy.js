@@ -134,6 +134,11 @@ const copy = {
     },
     plan: {
       intro: 'Todas as cotas em cm, medidas da borda superior e da borda esquerda da chapa.',
+      pdf: {
+        before: 'Este é o',
+        link: 'PDF que mandei para a marcenaria',
+        after: ', com plano, lista de peças e roteiro de corte em 3 páginas. Ele conta 4 mm de disco, então as cotas acumuladas diferem um pouco das deste post, que contam 6 mm.',
+      },
     },
     steps: {
       intro: 'Cotas acumuladas em cm, já contando 6 mm de espessura do disco. Meça sempre da mesma borda.',
@@ -465,6 +470,11 @@ const copy = {
     },
     plan: {
       intro: 'All dimensions in cm, measured from the top and left edges of the sheet.',
+      pdf: {
+        before: 'Here is the',
+        link: 'PDF I sent to the cutting shop',
+        after: ', in Portuguese, with the plan, parts list and cutting sequence on 3 pages. It counts a 4 mm blade kerf, so its cumulative marks differ slightly from this post’s, which count 6 mm.',
+      },
     },
     steps: {
       intro: 'Cumulative marks in cm, with the 6 mm blade kerf already included. Always measure from the same edge.',
