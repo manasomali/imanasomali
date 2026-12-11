@@ -20,16 +20,18 @@ import loose from './photos/modulo-solto.webp';
 import corner from './photos/canto.webp';
 import catDoor from './photos/gato-porta.webp';
 import catTest from './photos/gato-teste.webp';
+import cutPlanPdf from './plano-de-corte-marcenaria.pdf';
 import styles from './styles.module.css';
 
-// Photos of the finished wall, in page order. `key` names the alt text and caption in
+// Photos of the finished wall. `key` names the alt text and caption in
 // copy.<lang>.result.photos; width and height are the files' own, so the page keeps their
-// space before they load.
+// space before they load. The front view opens the post; the others close it, the overview
+// on its own and the portrait ones in a grid.
 const LANDSCAPE = { width: 1600, height: 1205 };
 const PORTRAIT = { width: 1205, height: 1600 };
-const PHOTOS = [
-  { key: 'overview', src: overview, ...LANDSCAPE },
-  { key: 'front', src: front, ...LANDSCAPE },
+const FRONT_PHOTO = { key: 'front', src: front, ...LANDSCAPE };
+const OVERVIEW_PHOTO = { key: 'overview', src: overview, ...LANDSCAPE };
+const GALLERY = [
   { key: 'platformM', src: platformM, ...PORTRAIT },
   { key: 'platformS', src: platformS, ...PORTRAIT },
   { key: 'loose', src: loose, ...PORTRAIT },
@@ -37,6 +39,30 @@ const PHOTOS = [
   { key: 'catDoor', src: catDoor, ...PORTRAIT },
   { key: 'catTest', src: catTest, ...PORTRAIT },
 ];
+
+// A photo linked to its full-size file. `text` holds its alt and caption; `lazy` is off for
+// the one that opens the post, which is on screen from the start.
+function Photo({
+  photo: {
+    src, width, height,
+  }, text, lazy = true,
+}) {
+  return (
+    <figure className={styles.photo}>
+      <a href={src}>
+        <img
+          src={src}
+          alt={text.alt}
+          width={width}
+          height={height}
+          loading={lazy ? 'lazy' : undefined}
+          decoding="async"
+        />
+      </a>
+      <figcaption>{text.caption}</figcaption>
+    </figure>
+  );
+}
 
 // Links at the end of some notes: the countersink bit is only an example, the others are
 // items of the cost list
@@ -66,7 +92,7 @@ function formatters(locale) {
 }
 
 const SECTION_IDS = [
-  'result', 'how', 'wall', 'parts', 'plan', 'steps', 'profiles', 'assembly', 'notes', 'costs',
+  'how', 'wall', 'parts', 'plan', 'steps', 'profiles', 'assembly', 'notes', 'costs', 'result',
   'references',
 ];
 
@@ -86,6 +112,7 @@ function CatPlayground() {
   return (
     <>
       {c.intro.map((paragraph) => <p key={paragraph} className={styles.intro}>{paragraph}</p>)}
+      <Photo photo={FRONT_PHOTO} text={c.result.photos.front} lazy={false} />
       <dl>
         {c.specs.map(([term, description]) => (
           <Fragment key={term}>
@@ -104,32 +131,6 @@ function CatPlayground() {
           ))}
         </ol>
       </nav>
-
-      {sectionTitle('result')}
-      {c.result.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-      <div className={styles.gallery} data-width="wide">
-        {PHOTOS.map(({
-          key, src, width, height,
-        }) => (
-          <figure
-            key={key}
-            className={styles.photo}
-            data-orientation={width > height ? 'landscape' : 'portrait'}
-          >
-            <a href={src}>
-              <img
-                src={src}
-                alt={c.result.photos[key].alt}
-                width={width}
-                height={height}
-                loading="lazy"
-                decoding="async"
-              />
-            </a>
-            <figcaption>{c.result.photos[key].caption}</figcaption>
-          </figure>
-        ))}
-      </div>
 
       {sectionTitle('how')}
       <Figure label={c.diagrams.detail.title} caption={c.how.caption} minWidth={600}>
@@ -191,7 +192,7 @@ function CatPlayground() {
           [n.topBottom, dim(39.5, 27), 4],
           [n.side, dim(27, 27), 2],
           [n.houseCleat, dim(39.5, 3.5), 2],
-          [n.spacer, dim(36, 3), 2],
+          [n.spacer, dim(38, 3), 2],
         ]}
       />
       <h3>{c.parts.rails}</h3>
@@ -202,7 +203,7 @@ function CatPlayground() {
         rows={[
           [n.rail, `${dim(220, 5)}, ${c.parts.railCut}`, 5],
           [n.spareBacks, `${num(30)} × ${num(7)} / ${dim(10, 7)}`, `${num(1)} / ${num(3)}`],
-          [n.spareSpacer, dim(36, 3), 1],
+          [n.spareSpacer, dim(38, 3), 1],
           [n.spareCleats, `${num(3.5)} cm ${c.parts.width}`, 5],
         ]}
       />
@@ -217,6 +218,12 @@ function CatPlayground() {
 
       {sectionTitle('plan')}
       <p>{c.plan.intro}</p>
+      <p>
+        {c.plan.pdf.before}
+        {' '}
+        <Link href={cutPlanPdf} type="application/pdf">{c.plan.pdf.link}</Link>
+        {c.plan.pdf.after}
+      </p>
       <Figure
         wide
         label={c.diagrams.plan.title}
@@ -262,6 +269,8 @@ function CatPlayground() {
           c.steps.blocks.results[index],
         ])}
       />
+      <h3>{c.steps.trim.title}</h3>
+      <p>{c.steps.trim.text}</p>
       <h3>{c.steps.bevelZone.title}</h3>
       <DataTable
         label={c.steps.bevelZone.title}
@@ -344,6 +353,15 @@ function CatPlayground() {
         ]}
       />
       <p className={styles.note}>{c.costs.note}</p>
+
+      {sectionTitle('result')}
+      {c.result.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      <Photo photo={OVERVIEW_PHOTO} text={c.result.photos.overview} />
+      <div className={styles.gallery} data-width="wide">
+        {GALLERY.map((photo) => (
+          <Photo key={photo.key} photo={photo} text={c.result.photos[photo.key]} />
+        ))}
+      </div>
 
       {sectionTitle('references')}
       <p>

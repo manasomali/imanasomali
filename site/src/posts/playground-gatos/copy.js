@@ -11,7 +11,7 @@ const copy = {
       ['Material', 'Compensado naval virola, 15 mm'],
       ['Chapa', '1 chapa de 220 × 160 cm (3,52 m²)'],
       ['Peças', '3,15 m² de área útil, já com 10 sobressalentes'],
-      ['Sobra', 'Uma faixa de 2,3 cm'],
+      ['Sobra', 'Uma faixa de 4,7 cm'],
       ['Acabamento', 'Stain Osmocolor Montana Madeira, tom Ipê; arranhador adesivo nos tampos'],
     ],
     sections: {
@@ -54,8 +54,8 @@ const copy = {
           caption: 'Um módulo P fora da parede.',
         },
         corner: {
-          alt: 'O canto da parede visto de baixo, com plataformas em três níveis.',
-          caption: 'O canto, visto de baixo.',
+          alt: 'O canto da parede visto de cima, com plataformas em três níveis.',
+          caption: 'O canto, visto de cima.',
         },
         catDoor: {
           alt: 'Gato laranja de pelo longo deitado na plataforma G por cima da porta.',
@@ -134,9 +134,14 @@ const copy = {
     },
     plan: {
       intro: 'Todas as cotas em cm, medidas da borda superior e da borda esquerda da chapa.',
+      pdf: {
+        before: 'Este é o',
+        link: 'PDF que mandei para a marcenaria',
+        after: ', com plano, lista de peças e roteiro de corte em 3 páginas, nas mesmas cotas deste post. Lá as peças têm códigos de letra (A a S) em vez dos nomes. Depois de enviar, corrigi nele as medidas das aparas do passo 4.',
+      },
     },
     steps: {
-      intro: 'Cotas acumuladas em cm, já contando 6 mm de espessura do disco. Meça sempre da mesma borda.',
+      intro: 'Cotas acumuladas em cm, já contando 4 mm de espessura do disco. Meça sempre da mesma borda.',
       rip: {
         title: '1. Separar as faixas (13 cortes paralelos ao lado de 220 cm)',
         columns: ['Corte', 'Cota', 'Libera'],
@@ -172,10 +177,14 @@ const copy = {
         columns: ['Bloco', 'Rasgos', 'Cortes na tira', 'Resultado'],
         names: ['D', 'C calços', 'C extras'],
         eachStrip: 'em cada tira',
-        results: ['3 costas G', '2 calços de 36 × 3', '1 costas M* · 3 P* · 1 calço*'],
+        results: ['3 costas G', '2 calços de 38 × 3', '1 costas M* · 3 P* · 1 calço*'],
+      },
+      trim: {
+        title: '4. Aparar os tampos M das faixas A e B',
+        text: 'Mais um corte a 23,0 em cada um, medido da borda de cima. As aparas de 30 × 6,6 (faixa A) e 30 × 3,6 (faixa B) ficam de reserva. A lateral da faixa A também sai com 30 de altura: um corte a 27,0 deixa uma apara de 27 × 2,6. As faixas C, D e E já saem na altura certa.',
       },
       bevelZone: {
-        title: '4. Zona de chanfro: dividir as tiras e só então inclinar o disco',
+        title: '5. Zona de chanfro: dividir as tiras e só então inclinar o disco',
         columns: ['Tira', 'Cortes', 'Resultado'],
         names: ['Cleats 1', 'Cleats 2', 'Cleats 3', 'Trilhos'],
         railCuts: 'em quatro delas',
@@ -187,8 +196,8 @@ const copy = {
         ],
       },
       bevel: {
-        title: '5. Chanfrar (disco a 45°, uma única montagem de máquina)',
-        text: 'Nenhum corte dos passos 1 a 4 é a 45°. O chanfro entra só aqui e não altera nenhuma cota: a tira sai na largura cheia (5,0 nos trilhos, 3,5 nos cleats) e o disco inclinado remove material só da espessura, numa das duas arestas longas (tanto faz qual).',
+        title: '6. Chanfrar (disco a 45°, uma única montagem de máquina)',
+        text: 'Nenhum corte dos passos 1 a 5 é a 45°. O chanfro entra só aqui e não altera nenhuma cota: a tira sai na largura cheia (5,0 nos trilhos, 3,5 nos cleats) e o disco inclinado remove material só da espessura, numa das duas arestas longas (tanto faz qual). Faça uma peça de teste numa sobra antes das definitivas: 1 grau fora já deixa folga no encaixe.',
         faces: [
           ['Trilhos:', 'a face de 5,0 vai para o ambiente; a de 3,5 encosta na parede.'],
           ['Cleats:', 'a face de 3,5 vai para a parede; a de 2,0 é colada e parafusada nas costas.'],
@@ -212,7 +221,7 @@ const copy = {
     notes: [
       ['Dobradiça de 3,5":', 'tem 89 mm de comprimento e a plataforma P tem 100 mm de largura, então sobram 5,5 mm de cada lado. Marque o centro antes de furar e mantenha os parafusos das pontas a pelo menos 10 mm da borda. O barrilete fica cerca de 5 mm acima da superfície de pisada, na borda traseira; o forro cobre.'],
       ['Parafusos rentes:', 'passe uma broca escareadora, de chanfrar madeira, em cada furo antes do parafuso, para a cabeça ficar rente à madeira. Nos trilhos isso conta: as costas das plataformas apoiam na face do trilho, e uma cabeça saliente afasta a peça.', 'countersink'],
-      ['Casas:', 'não levam dobradiça, o fundo é rígido. Penduram só no cleat, com um calço de 36 × 3 cm colado na base da traseira: uma camada de 15 mm, que é o afastamento exato da parede. A lateral de 27 × 27 fecha um dos lados e trava o esquadro da caixa.'],
+      ['Casas:', 'não levam dobradiça, o fundo é rígido. Penduram só no cleat, com um calço de 38 × 3 cm colado na base da traseira: uma camada de 15 mm, que é o afastamento exato da parede. A lateral de 27 × 27 fecha um dos lados e trava o esquadro da caixa.'],
       ['Acabamento:', 'Stain Osmocolor Montana Madeira, pronto para uso, em tudo, inclusive nas bordas. Qualquer tom serve; eu usei o Ipê. Mascare com fita a face de 2 cm do cleat e a faixa correspondente nas costas antes de passar o stain, senão a cola não pega.', 'stain'],
       ['Forro dos tampos:', 'recomendo arranhador adesivo. Cola direto no compensado, dá aderência para o salto e ainda serve de arranhador.', 'scratcher'],
     ],
@@ -329,7 +338,7 @@ const copy = {
         },
         cutAt: 'cortar a 170,0',
         whole: 'esta fica inteira',
-        waste: 'sobra 2,3',
+        waste: 'sobra',
       },
     },
   },
@@ -342,7 +351,7 @@ const copy = {
       ['Material', 'Marine plywood (virola), 15 mm'],
       ['Sheet', '1 sheet of 220 × 160 cm (3.52 m²)'],
       ['Parts', '3.15 m² of usable area, 10 spares included'],
-      ['Offcut', 'A 2.3 cm strip'],
+      ['Offcut', 'A 4.7 cm strip'],
       ['Finish', 'Osmocolor Montana Madeira stain, Ipê shade; self-adhesive scratcher on the tops'],
     ],
     sections: {
@@ -385,8 +394,8 @@ const copy = {
           caption: 'An S module off the wall.',
         },
         corner: {
-          alt: 'The corner of the wall seen from below, with platforms on three levels.',
-          caption: 'The corner, seen from below.',
+          alt: 'The corner of the wall seen from above, with platforms on three levels.',
+          caption: 'The corner, seen from above.',
         },
         catDoor: {
           alt: 'Long-haired orange cat lying on the L platform above the door.',
@@ -465,9 +474,14 @@ const copy = {
     },
     plan: {
       intro: 'All dimensions in cm, measured from the top and left edges of the sheet.',
+      pdf: {
+        before: 'Here is the',
+        link: 'PDF I sent to the cutting shop',
+        after: ', in Portuguese, with the plan, parts list and cutting sequence on 3 pages, with the same marks as this post. There the pieces have letter codes (A to S) instead of names. After sending it, I corrected the trim sizes in its step 4.',
+      },
     },
     steps: {
-      intro: 'Cumulative marks in cm, with the 6 mm blade kerf already included. Always measure from the same edge.',
+      intro: 'Cumulative marks in cm, with the 4 mm blade kerf already included. Always measure from the same edge.',
       rip: {
         title: '1. Rip the strips (13 cuts parallel to the 220 cm side)',
         columns: ['Cut', 'Mark', 'Frees'],
@@ -503,10 +517,14 @@ const copy = {
         columns: ['Block', 'Rips', 'Strip cuts', 'Result'],
         names: ['D', 'C spacers', 'C extras'],
         eachStrip: 'on each strip',
-        results: ['3 backs L', '2 spacers of 36 × 3', '1 back M* · 3 S* · 1 spacer*'],
+        results: ['3 backs L', '2 spacers of 38 × 3', '1 back M* · 3 S* · 1 spacer*'],
+      },
+      trim: {
+        title: '4. Trim the M tops of strips A and B',
+        text: 'One more cut at 23.0 on each, measured from the top edge. The 30 × 6.6 (strip A) and 30 × 3.6 (strip B) offcuts are kept as spares. The side from strip A also comes out 30 tall: a cut at 27.0 leaves a 27 × 2.6 offcut. Strips C, D and E already come out at the right height.',
       },
       bevelZone: {
-        title: '4. Bevel zone: cut the strips to length, only then tilt the blade',
+        title: '5. Bevel zone: cut the strips to length, only then tilt the blade',
         columns: ['Strip', 'Cuts', 'Result'],
         names: ['Cleats 1', 'Cleats 2', 'Cleats 3', 'Rails'],
         railCuts: 'on four of them',
@@ -518,8 +536,8 @@ const copy = {
         ],
       },
       bevel: {
-        title: '5. Bevel (blade at 45°, a single machine setup)',
-        text: 'None of the cuts in steps 1 to 4 is at 45°. The bevel only comes in here and changes no mark: the strip keeps its full width (5.0 on the rails, 3.5 on the cleats) and the tilted blade only removes material from the thickness, along one of the two long edges (either one).',
+        title: '6. Bevel (blade at 45°, a single machine setup)',
+        text: 'None of the cuts in steps 1 to 5 is at 45°. The bevel only comes in here and changes no mark: the strip keeps its full width (5.0 on the rails, 3.5 on the cleats) and the tilted blade only removes material from the thickness, along one of the two long edges (either one). Cut a test piece from an offcut before the real ones: 1 degree off already leaves play in the fit.',
         faces: [
           ['Rails:', 'the 5.0 face looks into the room; the 3.5 face rests against the wall.'],
           ['Cleats:', 'the 3.5 face goes toward the wall; the 2.0 face is glued and screwed to the back.'],
@@ -543,7 +561,7 @@ const copy = {
     notes: [
       ['3.5" hinge:', 'it is 89 mm long and the S platform is 100 mm wide, which leaves 5.5 mm on each side. Mark the center before drilling and keep the end screws at least 10 mm from the edge. The knuckle sits about 5 mm above the standing surface, at the rear edge; the covering hides it.'],
       ['Flush screws:', 'run a countersink bit for wood into every hole before the screw, so the head sits flush with the wood. On the rails it matters: the backs of the platforms rest on the rail’s face, and a raised head pushes the piece away.', 'countersink'],
-      ['Houses:', 'no hinge, the bottom is rigid. They hang on the cleat alone, with a 36 × 3 cm spacer glued to the base of the back panel: one 15 mm layer, exactly the distance from the wall. The 27 × 27 side closes one end and keeps the box square.'],
+      ['Houses:', 'no hinge, the bottom is rigid. They hang on the cleat alone, with a 38 × 3 cm spacer glued to the base of the back panel: one 15 mm layer, exactly the distance from the wall. The 27 × 27 side closes one end and keeps the box square.'],
       ['Finish:', 'Osmocolor Montana Madeira stain, ready to use, on everything, edges included. Any shade works; I used Ipê. Mask the cleat’s 2 cm face and the matching strip on the back before staining, or the glue won’t hold.', 'stain'],
       ['Top covering:', 'I recommend a self-adhesive scratcher. It sticks straight onto the plywood, gives grip for the jump and doubles as a scratcher.', 'scratcher'],
     ],
@@ -660,7 +678,7 @@ const copy = {
         },
         cutAt: 'cut at 170.0',
         whole: 'this one stays whole',
-        waste: 'offcut 2.3',
+        waste: 'offcut',
       },
     },
   },

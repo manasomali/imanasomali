@@ -1,6 +1,6 @@
 import {
-  BACK_HEIGHT, DESK, DOOR, HOUSE, PLATFORM_WIDTH, RAIL_WIDTH, SHEET, SWITCH, THICKNESS, WALL,
-  chamferMarks, houses, planTicks, platforms, rails, sheetPieces,
+  BACK_HEIGHT, DESK, DOOR, HOUSE, PLATFORM_WIDTH, RAIL_CUT, RAIL_WIDTH, SHEET, SWITCH, THICKNESS,
+  WALL, chamferMarks, houses, planTicks, platforms, railRows, rails, ripCuts, sheetPieces,
 } from './data';
 import styles from './diagrams.module.css';
 
@@ -81,8 +81,6 @@ export function Legend({
 }
 
 const PLAN_SCALE = 5;
-// the last rip and the sheet edge are 2.3 cm apart: move their labels away from each other
-const PLAN_TICK_SHIFT = { 157.7: -6, 160: 7 };
 
 export function CutPlan({ labels, fmt }) {
   const k = PLAN_SCALE;
@@ -91,6 +89,11 @@ export function CutPlan({ labels, fmt }) {
   const tickLabel = (value) => (
     value === 0 || value === SHEET.height ? fmt.num(value) : fmt.cota(value)
   );
+  // the last rip ends the used part of the sheet; the rest is the offcut
+  const lastRip = ripCuts[ripCuts.length - 1];
+  const railMiddle = (row) => (row[1] + row[3] / 2) * k;
+  const cutRails = railRows.slice(0, -1);
+  const lastCut = cutRails[cutRails.length - 1];
 
   return (
     <svg
@@ -124,20 +127,36 @@ export function CutPlan({ labels, fmt }) {
         <line key={`${x1}-${y}`} x1={x1 * k} y1={y * k} x2={x2 * k} y2={y * k} className={styles.mark} />
       ))}
 
-      {/* four rails are cut at 170; the fifth stays whole */}
-      <line x1={170 * k} y1={130.3 * k} x2={170 * k} y2={152.1 * k} className={styles.cut} />
-      <text x={171.5 * k} y={144.2 * k} className={cx(styles.pieceLabel, styles.start)} fontSize={12}>
+      {/* the first rails are cut at 170; the last one stays whole */}
+      <line
+        x1={RAIL_CUT * k}
+        y1={cutRails[0][1] * k}
+        x2={RAIL_CUT * k}
+        y2={(lastCut[1] + lastCut[3]) * k}
+        className={styles.cut}
+      />
+      <text
+        x={(RAIL_CUT + 1.5) * k}
+        y={railMiddle(cutRails[2])}
+        className={cx(styles.pieceLabel, styles.start)}
+        fontSize={12}
+      >
         {labels.cutAt}
       </text>
-      <text x={171.5 * k} y={155.2 * k} className={cx(styles.pieceLabel, styles.start)} fontSize={12}>
+      <text
+        x={(RAIL_CUT + 1.5) * k}
+        y={railMiddle(railRows[railRows.length - 1])}
+        className={cx(styles.pieceLabel, styles.start)}
+        fontSize={12}
+      >
         {labels.whole}
       </text>
 
       <rect
         x={0}
-        y={157.7 * k}
+        y={lastRip * k}
         width={width}
-        height={(SHEET.height - 157.7) * k}
+        height={(SHEET.height - lastRip) * k}
         className={cx(styles.outline, styles.dashed)}
       />
       <rect x={0} y={0} width={width} height={height} className={styles.outline} />
@@ -147,14 +166,16 @@ export function CutPlan({ labels, fmt }) {
           <line x1={-8} y1={value * k} x2={0} y2={value * k} className={styles.tick} />
           <text
             x={-12}
-            y={value * k + (PLAN_TICK_SHIFT[value] ?? 0)}
+            y={value * k}
             className={cx(styles.text, styles.end, styles.central)}
           >
             {tickLabel(value)}
           </text>
         </g>
       ))}
-      <text x={width} y={height + 15} className={cx(styles.muted, styles.end)}>{labels.waste}</text>
+      <text x={width} y={height + 15} className={cx(styles.muted, styles.end)}>
+        {`${labels.waste} ${fmt.cota(SHEET.height - lastRip)}`}
+      </text>
       <Dimension x1={0} x2={width} y={height + 30} label={fmt.num(SHEET.width)} labelDy={4} />
     </svg>
   );
