@@ -41,13 +41,6 @@
   text-decoration-thickness: 2px;
 }
 
-.callout {
-  padding: 1rem 1.25rem;
-  background: var(--surface);
-  border-inline-start: 4px solid var(--fg);
-  border-radius: 0 var(--radius) var(--radius) 0;
-}
-
 .note {
   color: var(--muted);
   font-size: var(--text-sm);
