@@ -6,3 +6,7 @@ infra/** text eol=lf
 # reconhecer binários (imagens, fontes) e não converter os bytes deles
 apps/** text=auto eol=lf
 packages/** text=auto eol=lf
+
+# PDFs sempre binários: um PDF só com bytes ASCII (como os do ReportLab) seria tratado
+# como texto e teria as quebras de linha convertidas no checkout, corrompendo o arquivo
+*.pdf binary
