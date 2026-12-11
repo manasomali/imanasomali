@@ -137,7 +137,7 @@ const copy = {
       pdf: {
         before: 'Este é o',
         link: 'PDF que mandei para a marcenaria',
-        after: ', com plano, lista de peças e roteiro de corte em 3 páginas, nas mesmas cotas deste post. Lá as peças têm códigos de letra (A a S) em vez dos nomes.',
+        after: ', com plano, lista de peças e roteiro de corte em 3 páginas, nas mesmas cotas deste post. Lá as peças têm códigos de letra (A a S) em vez dos nomes. Depois de enviar, corrigi nele as medidas das aparas do passo 4.',
       },
     },
     steps: {
@@ -477,7 +477,7 @@ const copy = {
       pdf: {
         before: 'Here is the',
         link: 'PDF I sent to the cutting shop',
-        after: ', in Portuguese, with the plan, parts list and cutting sequence on 3 pages, with the same marks as this post. There the pieces have letter codes (A to S) instead of names.',
+        after: ', in Portuguese, with the plan, parts list and cutting sequence on 3 pages, with the same marks as this post. There the pieces have letter codes (A to S) instead of names. After sending it, I corrected the trim sizes in its step 4.',
       },
     },
     steps: {
