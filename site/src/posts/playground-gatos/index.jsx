@@ -136,10 +136,6 @@ function CatPlayground() {
       <Figure label={c.diagrams.detail.title} caption={c.how.caption} minWidth={600}>
         <Assembly variant="detail" labels={c.diagrams.detail} />
       </Figure>
-      <h3>{c.how.lockTitle}</h3>
-      <ol>
-        {c.how.lockSteps.map((step) => <li key={step}>{step}</li>)}
-      </ol>
       <p>{c.how.selfLocking}</p>
 
       {sectionTitle('wall')}
@@ -155,13 +151,6 @@ function CatPlayground() {
       >
         <WallLayout labels={c.diagrams.wall} fmt={fmt} />
       </Figure>
-      <h3>{c.wall.levelsTitle}</h3>
-      {c.wall.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-      <p className={styles.callout}>
-        <strong>{c.wall.check.term}</strong>
-        {' '}
-        {c.wall.check.text}
-      </p>
 
       {sectionTitle('parts')}
       <p>{c.parts.intro}</p>

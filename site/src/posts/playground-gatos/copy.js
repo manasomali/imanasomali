@@ -69,28 +69,10 @@ const copy = {
     },
     how: {
       caption: 'Corte lateral de uma plataforma. Cotas em cm.',
-      lockTitle: 'Como trava',
-      lockSteps: [
-        'O cleat do painel engata na rampa do trilho. O chanfro empurra a peça contra a parede.',
-        'O tampo, articulado na dobradiça, gira para cima até a horizontal e enfia a borda traseira por baixo do trilho.',
-        'Travado: para sair, a peça teria que subir, e a borda do tampo bate na barriga do trilho.',
-      ],
       selfLocking: 'É auto-travante sob carga. O peso na ponta do tampo tenta girá-lo para baixo na frente, o que faz a borda traseira subir e apertar contra o trilho. Quanto mais peso, mais firme.',
     },
     wall: {
       caption: 'Parede de 270 × 260 cm, com porta de 100 × 217 cm no canto direito e a mesa no canto esquerdo. Os três trilhos de baixo têm 170 cm; o de cima tem 270 e atravessa a parede inteira. Cotas em cm.',
-      levelsTitle: 'Quatro níveis, 35 cm entre trilhos',
-      paragraphs: [
-        'Os trilhos ficam a 117, 152, 187 e 222 cm do piso, com 35 cm exatos entre cada um. Os três de baixo têm 170 cm e param na porta; o de cima tem 270 cm e passa por cima dela.',
-        'O trilho de baixo fica a 117 porque o interruptor ocupa a faixa de 105 a 117 cm. Assim a primeira plataforma fica a um salto de 42 cm da mesa, que tem 75 cm de altura.',
-        'O de cima fica a 222: a base dos tampos passa 3,5 cm acima da porta, que tem 217 cm, e o topo das costas fica a 31 cm do teto.',
-        'São 5 tiras de 220 cm. Quatro são cortadas a 170,0: três viram os trilhos de baixo e a quarta fica de reserva. A quinta fica inteira e, somada a uma das sobras de 50, forma os 270 do trilho de cima. A emenda deve cair entre duas buchas, com parafusos dos dois lados do encontro.',
-        'Uma casa fica no trilho de 222 e a outra no de 187. Cada uma desce 23 cm abaixo do trilho e para a 5 cm das costas das plataformas do nível de baixo.',
-      ],
-      check: {
-        term: 'Conferir antes de furar:',
-        text: 'com o trilho a 222, a base do tampo fica em 220,5. Meça a guarnição da porta: se ela passar disso, suba o trilho.',
-      },
     },
     parts: {
       intro: 'Medidas finais de cada peça, todas em compensado naval de 15 mm.',
@@ -409,28 +391,10 @@ const copy = {
     },
     how: {
       caption: 'Side section of a platform. Dimensions in cm.',
-      lockTitle: 'How it locks',
-      lockSteps: [
-        'The panel’s cleat hooks onto the rail’s ramp. The bevel pulls the piece against the wall.',
-        'The top, hinged to the back, swings up to horizontal and tucks its rear edge under the rail.',
-        'Locked: to come off, the piece would have to rise, and the edge of the top hits the underside of the rail.',
-      ],
       selfLocking: 'It locks itself under load. Weight on the front of the top tries to turn it down at the front, which lifts the rear edge and presses it against the rail. The more weight, the tighter it holds.',
     },
     wall: {
       caption: 'A 270 × 260 cm wall with a 100 × 217 cm door in the right corner and the desk in the left one. The three lower rails are 170 cm long; the top one is 270 and runs the whole wall. Dimensions in cm.',
-      levelsTitle: 'Four levels, 35 cm apart',
-      paragraphs: [
-        'The rails sit at 117, 152, 187 and 222 cm from the floor, exactly 35 cm apart. The three lower ones are 170 cm long and stop at the door; the top one is 270 cm and runs above it.',
-        'The lowest rail is at 117 because the light switch takes the band from 105 to 117 cm. That puts the first platform a 42 cm jump from the desk, which is 75 cm high.',
-        'The top one is at 222: the underside of the tops clears the 217 cm door by 3.5 cm, and the top of the backs ends 31 cm below the ceiling.',
-        'There are 5 strips of 220 cm. Four are cut to 170.0: three become the lower rails and the fourth is a spare. The fifth stays whole and, joined to one of the 50 cm offcuts, makes the 270 cm of the top rail. The joint must fall between two anchors, with screws on both sides of it.',
-        'One house hangs on the 222 rail and the other on the 187 one. Each reaches 23 cm below its rail and stops 5 cm above the backs of the platforms on the level below.',
-      ],
-      check: {
-        term: 'Check before drilling:',
-        text: 'with the rail at 222, the underside of the top sits at 220.5. Measure the door trim: if it goes higher than that, move the rail up.',
-      },
     },
     parts: {
       intro: 'Finished size of every piece, all in 15 mm marine plywood.',
