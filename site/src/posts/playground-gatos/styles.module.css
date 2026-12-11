@@ -52,3 +52,52 @@
   color: var(--muted);
   font-size: var(--text-sm);
 }
+
+/* Photos of the finished wall: the two landscape ones side by side, the portrait ones three
+   to a row (two on phones). */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.25rem 1rem;
+}
+
+.photo {
+  grid-column: span 2;
+  margin: 0;
+}
+
+.photo[data-orientation='landscape'] {
+  grid-column: span 3;
+}
+
+.photo a {
+  display: block;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.photo figcaption {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .photo {
+    grid-column: span 1;
+  }
+
+  .photo[data-orientation='landscape'] {
+    grid-column: span 2;
+  }
+}

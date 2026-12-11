@@ -183,6 +183,21 @@
   stroke-width: 1;
 }
 
+.desk {
+  fill: var(--d-door);
+  stroke: var(--d-line);
+  stroke-width: 1;
+}
+
+/* height band kept free for the light switch */
+.switchZone {
+  fill: var(--d-mark);
+  fill-opacity: 0.15;
+  stroke: var(--d-mark);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+
 .floor {
   stroke: var(--fg);
   stroke-width: 2.5;

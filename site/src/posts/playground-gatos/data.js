@@ -128,31 +128,67 @@ export const bevelZoneCuts = [
   [10, 20.6, 31.2, 41.8, 52.4, 63, 123.6, 154.2, 194.3, 204.9, 215.5],
 ];
 
-// Wall elevation: heights from the floor, x from the wall's left edge
+// Wall elevation: heights from the floor, x from the wall's left edge. A rail's `height` is
+// its lower edge, where the tops of its platforms sit; their backs rise BACK_HEIGHT above it.
 export const WALL = { width: 270, height: 260 };
-export const DOOR = { x: 170, width: 100, height: 220 };
+export const DOOR = { x: 170, width: 100, height: 217 };
+// the desk in the left corner and the light switch band left of the door
+export const DESK = { width: 70, height: 75 };
+export const SWITCH = { from: 105, to: 117 };
 export const RAIL_WIDTH = 5;
 export const BACK_HEIGHT = 7;
 export const THICKNESS = 1.5;
 export const rails = [
-  { height: 75, length: 170 },
-  { height: 114, length: 170 },
-  { height: 153, length: 170 },
-  { height: 192, length: 170 },
-  { height: 230, length: 270 },
+  { height: 117, length: 170 },
+  { height: 152, length: 170 },
+  { height: 187, length: 170 },
+  { height: 222, length: 270 },
 ];
 export const PLATFORM_WIDTH = { L: 60, M: 30, S: 10 };
 // [rail height, x, size]
 export const platforms = [
-  [75, 10, 'L'], [75, 85, 'M'], [75, 130, 'S'],
-  [114, 5, 'L'], [114, 80, 'M'], [114, 125, 'S'], [114, 150, 'S'],
-  [153, 5, 'M'], [153, 45, 'S'],
-  [192, 5, 'S'],
-  [230, 30, 'L'], [230, 115, 'M'], [230, 170, 'M'], [230, 225, 'S'],
+  [117, 5, 'L'], [117, 80, 'M'], [117, 125, 'S'], [117, 150, 'S'],
+  [152, 5, 'L'], [152, 70, 'S'], [152, 140, 'M'],
+  [187, 60, 'M'], [187, 145, 'S'],
+  [222, 70, 'M'], [222, 115, 'M'], [222, 160, 'L'], [222, 230, 'S'], [222, 251, 'S'],
 ];
-// houses hang on the 192 rail (top at 199): box 39.5 x 30 with its cleat on top and the
-// spacer at the base
+// Box 39.5 x 30 with its cleat on top and the spacer at the base. It hangs like a back, so
+// its top sits BACK_HEIGHT above the rail's lower edge.
 export const HOUSE = {
-  width: 39.5, height: 30, top: 199, cleat: 3.5, spacer: 3,
+  width: 39.5, height: 30, cleat: 3.5, spacer: 3,
 };
-export const houses = [88, 130];
+// [rail height, x]
+export const houses = [[222, 15], [187, 95]];
+
+// What the build cost, in BRL. `key` names the item in copy.<lang>.costs.items, and `href`
+// is where it was bought online (null: bought in person).
+export const costs = [
+  { key: 'sheet', value: 314, href: null },
+  { key: 'cuts', value: 336, href: null },
+  {
+    key: 'stain',
+    value: 110.9,
+    href: 'https://shopee.com.br/Stain-Osmocolor-Montana-Madeira-Pronto-Para-Uso-900ml-Em-Cores-i.885651698.22497472329',
+  },
+  {
+    key: 'hinges',
+    value: 83.85,
+    href: 'https://shopee.com.br/Kit-com-24-Dobradi%C3%A7as-Solufer-3.1-2-Simples-para-Porta-e-Janelas-i.1567058629.23298839286',
+  },
+  {
+    key: 'scratcher',
+    value: 97.7,
+    href: 'https://shopee.com.br/Arranhador-Adesivo-Protetor-Sof%C3%A1-Cama-Carpete-Premium-Fixa%C3%A7%C3%A3o-Gold-i.849700235.21899567991',
+  },
+];
+
+// Example of a countersink bit set, linked from the notes (not part of the costs)
+export const COUNTERSINK_HREF = 'https://shopee.com.br/Jogo-6-Brocas-Escareadoras-Chanfrar-Madeira-Aluminio-6-19mm-i.349219205.20165742459';
+
+// Videos the design is based on, from the janklabs TikTok channel. `key` names each one in
+// copy.<lang>.references.videos.
+export const REFERENCE_CHANNEL = 'https://www.tiktok.com/@janklabs';
+export const referenceVideos = [
+  { key: 'first', href: 'https://www.tiktok.com/@janklabs/video/7053438830640401710' },
+  { key: 'second', href: 'https://www.tiktok.com/@janklabs/video/7054953679065058607' },
+];

@@ -3,31 +3,72 @@ import { useTranslation } from 'react-i18next';
 import { intlLocale } from '../../i18n';
 import DataTable from '../../components/DataTable';
 import Figure from '../../components/Figure';
+import Link from '../../components/Link';
 import {
   Assembly, CutPlan, Legend, Profile, WallLayout,
 } from './diagrams';
 import {
-  bevelZoneCuts, blockCuts, ripCuts, stripCuts,
+  COUNTERSINK_HREF, REFERENCE_CHANNEL, bevelZoneCuts, blockCuts, costs, referenceVideos, ripCuts,
+  stripCuts,
 } from './data';
 import copy from './copy';
+import overview from './photos/vista-geral.webp';
+import front from './photos/frente.webp';
+import platformM from './photos/plataforma-m.webp';
+import platformS from './photos/plataforma-p.webp';
+import loose from './photos/modulo-solto.webp';
+import corner from './photos/canto.webp';
+import catDoor from './photos/gato-porta.webp';
+import catTest from './photos/gato-teste.webp';
 import styles from './styles.module.css';
+
+// Photos of the finished wall, in page order. `key` names the alt text and caption in
+// copy.<lang>.result.photos; width and height are the files' own, so the page keeps their
+// space before they load.
+const LANDSCAPE = { width: 1600, height: 1205 };
+const PORTRAIT = { width: 1205, height: 1600 };
+const PHOTOS = [
+  { key: 'overview', src: overview, ...LANDSCAPE },
+  { key: 'front', src: front, ...LANDSCAPE },
+  { key: 'platformM', src: platformM, ...PORTRAIT },
+  { key: 'platformS', src: platformS, ...PORTRAIT },
+  { key: 'loose', src: loose, ...PORTRAIT },
+  { key: 'corner', src: corner, ...PORTRAIT },
+  { key: 'catDoor', src: catDoor, ...PORTRAIT },
+  { key: 'catTest', src: catTest, ...PORTRAIT },
+];
+
+// Links at the end of some notes: the countersink bit is only an example, the others are
+// items of the cost list
+const NOTE_LINKS = {
+  countersink: COUNTERSINK_HREF,
+  ...Object.fromEntries(costs.filter(({ href }) => href).map(({ key, href }) => [key, href])),
+};
+
+// summed in cents so the total carries no floating-point residue
+const COST_TOTAL = costs.reduce((sum, { value }) => sum + Math.round(value * 100), 0) / 100;
 
 // Number formats of the plan in the page's language: `num` drops a zero decimal (39,5 / 60),
 // `cota` always shows one, like a tape-measure mark (30,0).
 function formatters(locale) {
   const plain = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
   const fixed = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const money = new Intl.NumberFormat(locale, { style: 'currency', currency: 'BRL' });
   const num = (value) => plain.format(value);
   const cota = (value) => fixed.format(value);
   return {
     num,
     cota,
+    brl: (value) => money.format(value),
     dim: (...values) => `${values.map(num).join(' × ')} cm`,
     marks: (values) => values.map(cota).join(' · '),
   };
 }
 
-const SECTION_IDS = ['how', 'wall', 'parts', 'plan', 'steps', 'profiles', 'assembly', 'notes'];
+const SECTION_IDS = [
+  'result', 'how', 'wall', 'parts', 'plan', 'steps', 'profiles', 'assembly', 'notes', 'costs',
+  'references',
+];
 
 function CatPlayground() {
   const { i18n } = useTranslation();
@@ -35,7 +76,7 @@ function CatPlayground() {
   const c = copy[lang];
   const fmt = formatters(intlLocale(lang));
   const {
-    num, cota, dim, marks,
+    num, cota, dim, marks, brl,
   } = fmt;
   const n = c.parts.names;
   const sectionTitle = (id) => (
@@ -52,6 +93,8 @@ function CatPlayground() {
             <dd>{description}</dd>
           </Fragment>
         ))}
+        <dt>{c.costs.specTerm}</dt>
+        <dd>{c.costs.spec(brl(COST_TOTAL))}</dd>
       </dl>
       <nav className={styles.toc} aria-label={c.toc}>
         <p className={styles.tocTitle} aria-hidden>{c.toc}</p>
@@ -61,6 +104,32 @@ function CatPlayground() {
           ))}
         </ol>
       </nav>
+
+      {sectionTitle('result')}
+      {c.result.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      <div className={styles.gallery} data-width="wide">
+        {PHOTOS.map(({
+          key, src, width, height,
+        }) => (
+          <figure
+            key={key}
+            className={styles.photo}
+            data-orientation={width > height ? 'landscape' : 'portrait'}
+          >
+            <a href={src}>
+              <img
+                src={src}
+                alt={c.result.photos[key].alt}
+                width={width}
+                height={height}
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <figcaption>{c.result.photos[key].caption}</figcaption>
+          </figure>
+        ))}
+      </div>
 
       {sectionTitle('how')}
       <Figure label={c.diagrams.detail.title} caption={c.how.caption} minWidth={600}>
@@ -75,7 +144,7 @@ function CatPlayground() {
       {sectionTitle('wall')}
       <Figure
         label={c.diagrams.wall.title}
-        minWidth={540}
+        minWidth={640}
         caption={(
           <>
             {c.wall.caption}
@@ -240,13 +309,57 @@ function CatPlayground() {
       </ol>
 
       {sectionTitle('notes')}
-      {c.notes.map(([term, text]) => (
+      {c.notes.map(([term, text, link]) => (
         <p key={term}>
           <strong>{term}</strong>
           {' '}
           {text}
+          {link && (
+            <>
+              {' '}
+              <Link href={NOTE_LINKS[link]} external>{c.noteLinks[link]}</Link>
+              .
+            </>
+          )}
         </p>
       ))}
+
+      {sectionTitle('costs')}
+      <p>{c.costs.intro}</p>
+      <DataTable
+        label={c.sections.costs}
+        columns={c.costs.columns}
+        numeric={[2]}
+        rows={[
+          ...costs.map(({ key, value, href }) => [
+            href ? <Link key={key} href={href} external>{c.costs.items[key]}</Link> : c.costs.items[key],
+            href ? c.costs.online : c.costs.store,
+            brl(value),
+          ]),
+          [
+            <strong key="total">{c.costs.total}</strong>,
+            '',
+            <strong key="total-value">{brl(COST_TOTAL)}</strong>,
+          ],
+        ]}
+      />
+      <p className={styles.note}>{c.costs.note}</p>
+
+      {sectionTitle('references')}
+      <p>
+        {c.references.intro}
+        {' '}
+        <Link href={REFERENCE_CHANNEL} external>@janklabs</Link>
+        {' '}
+        {c.references.platform}
+      </p>
+      <ul>
+        {referenceVideos.map(({ key, href }) => (
+          <li key={key}>
+            <Link href={href} external>{c.references.videos[key]}</Link>
+          </li>
+        ))}
+      </ul>
     </>
   );
 }
