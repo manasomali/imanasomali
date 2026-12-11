@@ -53,21 +53,16 @@
   font-size: var(--text-sm);
 }
 
-/* Photos of the finished wall: the two landscape ones side by side, the portrait ones three
-   to a row (two on phones). */
+/* Photos of the finished wall: single ones in the text column, the portrait ones in a grid
+   three to a row (two on phones). */
 .gallery {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem 1rem;
 }
 
 .photo {
-  grid-column: span 2;
   margin: 0;
-}
-
-.photo[data-orientation='landscape'] {
-  grid-column: span 3;
 }
 
 .photo a {
@@ -91,13 +86,5 @@
 @media (max-width: 640px) {
   .gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .photo {
-    grid-column: span 1;
-  }
-
-  .photo[data-orientation='landscape'] {
-    grid-column: span 2;
   }
 }

@@ -54,8 +54,8 @@ const copy = {
           caption: 'Um módulo P fora da parede.',
         },
         corner: {
-          alt: 'O canto da parede visto de baixo, com plataformas em três níveis.',
-          caption: 'O canto, visto de baixo.',
+          alt: 'O canto da parede visto de cima, com plataformas em três níveis.',
+          caption: 'O canto, visto de cima.',
         },
         catDoor: {
           alt: 'Gato laranja de pelo longo deitado na plataforma G por cima da porta.',
@@ -385,8 +385,8 @@ const copy = {
           caption: 'An S module off the wall.',
         },
         corner: {
-          alt: 'The corner of the wall seen from below, with platforms on three levels.',
-          caption: 'The corner, seen from below.',
+          alt: 'The corner of the wall seen from above, with platforms on three levels.',
+          caption: 'The corner, seen from above.',
         },
         catDoor: {
           alt: 'Long-haired orange cat lying on the L platform above the door.',
