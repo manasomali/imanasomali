@@ -62,6 +62,7 @@
         "posts": {
             "title": "Posts",
             "intro": "Writing about personal projects, ideas and things I have been making.",
+            "feed": "RSS feed",
             "tags": {"diy": "DIY", "woodworking": "Woodworking"},
             "items": {
                 "playground-gatos": {

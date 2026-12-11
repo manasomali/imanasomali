@@ -1,17 +1,14 @@
 import { lazy } from 'react';
+import postsMeta from './postsMeta';
 
-// Posts listed at /posts and served at /posts/<slug>. Title and summary live in
-// public/locales/*/translation.json under pages.posts.items.<slug>, and tag names under
-// pages.posts.tags.<tag>. The body is a lazy chunk in src/posts/<slug>/ that carries its own
-// text in both languages, so long posts stay out of translation.json, which every page fetches.
-// `date` is the publication day (YYYY-MM-DD). Add the URL to public/sitemap.xml too.
-const posts = [
-  {
-    slug: 'playground-gatos',
-    date: '2026-11-08',
-    tags: ['diy', 'woodworking'],
-    Body: lazy(() => import('../posts/playground-gatos')),
-  },
-];
+// The entries of postsMeta.js, each with its lazy body. Every src/posts/<slug>/index.jsx
+// becomes its own chunk; the feed plugin in vite.config.js fails the build when a slug
+// has no body, so `bodies[...]` is never missing in a built site.
+const bodies = import.meta.glob('../posts/*/index.jsx');
+
+const posts = postsMeta.map((post) => ({
+  ...post,
+  Body: lazy(bodies[`../posts/${post.slug}/index.jsx`]),
+}));
 
 export default posts;

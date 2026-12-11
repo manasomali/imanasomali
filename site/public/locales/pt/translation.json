@@ -62,6 +62,7 @@
         "posts": {
             "title": "Posts",
             "intro": "Textos sobre projetos pessoais, ideias e coisas que ando fazendo.",
+            "feed": "Feed RSS",
             "tags": {"diy": "DIY", "woodworking": "Marcenaria"},
             "items": {
                 "playground-gatos": {

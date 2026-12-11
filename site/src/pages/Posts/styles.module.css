@@ -1,9 +1,28 @@
 .intro {
   margin-top: calc(-1 * clamp(0.5rem, 1.5vw, 1rem));
-  margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
+  margin-bottom: 1rem;
   color: var(--muted);
   font-size: var(--text-lg);
   line-height: 1.7;
+}
+
+/* sits between the intro and the list */
+.feed {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--transition);
+}
+
+.feed:hover,
+.feed:focus-visible {
+  border-bottom-color: var(--fg);
 }
 
 .list {
