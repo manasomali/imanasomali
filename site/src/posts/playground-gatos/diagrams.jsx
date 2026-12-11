@@ -1,5 +1,5 @@
 import {
-  BACK_HEIGHT, DOOR, HOUSE, PLATFORM_WIDTH, RAIL_WIDTH, SHEET, THICKNESS, WALL,
+  BACK_HEIGHT, DESK, DOOR, HOUSE, PLATFORM_WIDTH, RAIL_WIDTH, SHEET, SWITCH, THICKNESS, WALL,
   chamferMarks, houses, planTicks, platforms, rails, sheetPieces,
 } from './data';
 import styles from './diagrams.module.css';
@@ -161,6 +161,8 @@ export function CutPlan({ labels, fmt }) {
 }
 
 const WALL_SCALE = 2.4;
+// room right of the wall for the callout labels
+const WALL_LABELS = 180;
 
 export function WallLayout({ labels, fmt }) {
   const k = WALL_SCALE;
@@ -168,12 +170,23 @@ export function WallLayout({ labels, fmt }) {
   const height = WALL.height * k;
   // heights are measured from the floor; the SVG's y grows downward from the ceiling
   const y = (fromFloor) => (WALL.height - fromFloor) * k;
-  const ticks = [...rails.map((rail) => rail.height), WALL.height];
+  const railHeights = rails.map((rail) => rail.height);
+  const ticks = [0, DESK.height, ...railHeights, WALL.height];
+  const cm = (value) => `${fmt.num(value)} cm`;
+  const topRail = railHeights[railHeights.length - 1];
+  const labelX = width + 18;
+  // a house hangs like a back: its top is BACK_HEIGHT above the rail's lower edge
+  const houseBox = ([rail, x]) => ({ x, top: rail + BACK_HEIGHT, bottom: rail + BACK_HEIGHT - HOUSE.height });
+  // gap between a house's bottom and the top of the backs on the rail below it
+  const clearance = (rail, bottom) => {
+    const below = Math.max(...railHeights.filter((height) => height < rail));
+    return bottom - (below + BACK_HEIGHT);
+  };
 
   return (
     <svg
       className={cx(styles.svg, styles.palette)}
-      viewBox={`-40 -22 ${width + 48} ${height + 46}`}
+      viewBox={`-40 -22 ${width + 48 + WALL_LABELS} ${height + 46}`}
       role="img"
       aria-label={labels.title}
     >
@@ -192,6 +205,39 @@ export function WallLayout({ labels, fmt }) {
       >
         {labels.door}
       </text>
+
+      <rect
+        x={0}
+        y={y(SWITCH.to)}
+        width={DOOR.x * k}
+        height={(SWITCH.to - SWITCH.from) * k}
+        className={styles.switchZone}
+      />
+      <text
+        x={(DOOR.x / 2) * k}
+        y={y((SWITCH.from + SWITCH.to) / 2)}
+        className={cx(styles.muted, styles.middle, styles.central)}
+      >
+        {labels.switchZone}
+      </text>
+
+      <rect x={0} y={y(DESK.height)} width={DESK.width * k} height={3 * k} className={styles.desk} />
+      <rect x={2 * k} y={y(DESK.height - 3)} width={2 * k} height={(DESK.height - 3) * k} className={styles.desk} />
+      <rect
+        x={(DESK.width - 4) * k}
+        y={y(DESK.height - 3)}
+        width={2 * k}
+        height={(DESK.height - 3) * k}
+        className={styles.desk}
+      />
+      <text
+        x={(DESK.width / 2) * k}
+        y={y(DESK.height / 2)}
+        className={cx(styles.muted, styles.middle, styles.central)}
+      >
+        {labels.desk}
+      </text>
+
       <line x1={-6} y1={height} x2={width + 6} y2={height} className={styles.floor} />
       <text x={0} y={height + 18} className={styles.muted}>{labels.floor}</text>
       <text x={width} y={-8} className={cx(styles.muted, styles.end)}>{labels.ceiling}</text>
@@ -229,32 +275,32 @@ export function WallLayout({ labels, fmt }) {
           </g>
         );
       })}
-      {houses.map((x) => (
+      {houses.map(houseBox).map(({ x, top }) => (
         <g key={x}>
           <rect
             x={x * k}
-            y={y(HOUSE.top)}
+            y={y(top)}
             width={HOUSE.width * k}
             height={HOUSE.height * k}
             className={cx(styles.piece, styles.house)}
           />
           <rect
             x={x * k}
-            y={y(HOUSE.top)}
+            y={y(top)}
             width={HOUSE.width * k}
             height={HOUSE.cleat * k}
             className={cx(styles.piece, styles.cleat)}
           />
           <rect
             x={x * k}
-            y={y(HOUSE.top - HOUSE.height + HOUSE.spacer)}
+            y={y(top - HOUSE.height + HOUSE.spacer)}
             width={HOUSE.width * k}
             height={HOUSE.spacer * k}
             className={cx(styles.piece, styles.spacer)}
           />
           <text
             x={(x + HOUSE.width / 2) * k}
-            y={y(HOUSE.top - HOUSE.height / 2)}
+            y={y(top - HOUSE.height / 2)}
             fontSize={12}
             className={styles.pieceLabel}
           >
@@ -271,8 +317,29 @@ export function WallLayout({ labels, fmt }) {
           </text>
         </g>
       ))}
-      <text x={2 * k} y={y(201)} className={styles.text}>{labels.shortRails}</text>
-      <text x={2 * k} y={y(239)} className={styles.text}>{labels.longRail}</text>
+
+      <Callout from={[200 * k, y(topRail + BACK_HEIGHT)]} labelX={labelX} labelY={y(250)}>
+        {labels.toCeiling(cm(WALL.height - topRail - BACK_HEIGHT))}
+      </Callout>
+      <Callout from={[245 * k, y(DOOR.height + 1.5)]} labelX={labelX} labelY={y(237)}>
+        {labels.aboveDoor(cm(topRail - THICKNESS - DOOR.height))}
+      </Callout>
+      {houses.map(([rail, x]) => {
+        const { bottom } = houseBox([rail, x]);
+        return (
+          <Callout
+            key={x}
+            from={[(x + HOUSE.width) * k, y(bottom)]}
+            labelX={labelX}
+            labelY={y(bottom + 6)}
+          >
+            {labels.clearance(cm(clearance(rail, bottom)))}
+          </Callout>
+        );
+      })}
+      <Callout from={[DESK.width * k, y(DESK.height)]} labelX={labelX} labelY={y(DESK.height + 10)}>
+        {labels.jump(cm(railHeights[0] - DESK.height))}
+      </Callout>
     </svg>
   );
 }
