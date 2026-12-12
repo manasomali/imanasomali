@@ -20,6 +20,7 @@ import loose from './photos/modulo-solto.webp';
 import corner from './photos/canto.webp';
 import catDoor from './photos/gato-porta.webp';
 import catTest from './photos/gato-teste.webp';
+import rawParts from './photos/pecas-cruas.webp';
 import cutPlanPdf from './plano-de-corte-marcenaria.pdf';
 import styles from './styles.module.css';
 
@@ -39,16 +40,25 @@ const GALLERY = [
   { key: 'catDoor', src: catDoor, ...PORTRAIT },
   { key: 'catTest', src: catTest, ...PORTRAIT },
 ];
+// the raw pieces as they came from the cutting shop: a small file, shown at its own size
+const RAW_PARTS_PHOTO = {
+  key: 'rawParts', src: rawParts, width: 167, height: 223, native: true,
+};
 
 // A photo linked to its full-size file. `text` holds its alt and caption; `lazy` is off for
-// the one that opens the post, which is on screen from the start.
+// the one that opens the post, which is on screen from the start. A `native` photo keeps its
+// own pixel size instead of filling the column.
 function Photo({
   photo: {
-    src, width, height,
+    src, width, height, native = false,
   }, text, lazy = true,
 }) {
   return (
-    <figure className={styles.photo}>
+    <figure
+      className={styles.photo}
+      data-size={native ? 'native' : undefined}
+      style={native ? { '--photo-width': `${width}px` } : undefined}
+    >
       <a href={src}>
         <img
           src={src}
@@ -283,6 +293,7 @@ function CatPlayground() {
           </li>
         ))}
       </ul>
+      <Photo photo={RAW_PARTS_PHOTO} text={c.steps.rawParts} />
 
       {sectionTitle('profiles')}
       <p>{c.profiles.intro}</p>

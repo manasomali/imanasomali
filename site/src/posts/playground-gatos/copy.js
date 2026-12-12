@@ -177,6 +177,10 @@ const copy = {
           '1 de 220 + 4 de 170 + 4 sobras de 50',
         ],
       },
+      rawParts: {
+        alt: 'Peças de compensado cru recém-cortadas no chão: tiras compridas à esquerda e pilhas de tampos e costas à direita.',
+        caption: 'As peças cruas, do jeito que saíram da marcenaria.',
+      },
       bevel: {
         title: '6. Chanfrar (disco a 45°, uma única montagem de máquina)',
         text: 'Nenhum corte dos passos 1 a 5 é a 45°. O chanfro entra só aqui e não altera nenhuma cota: a tira sai na largura cheia (5,0 nos trilhos, 3,5 nos cleats) e o disco inclinado remove material só da espessura, numa das duas arestas longas (tanto faz qual). Faça uma peça de teste numa sobra antes das definitivas: 1 grau fora já deixa folga no encaixe.',
@@ -498,6 +502,10 @@ const copy = {
           '6 cleats S + 5 spare cleats',
           '1 of 220 + 4 of 170 + 4 offcuts of 50',
         ],
+      },
+      rawParts: {
+        alt: 'Freshly cut raw plywood pieces on the floor: long strips on the left and piles of tops and backs on the right.',
+        caption: 'The raw pieces, as they came from the cutting shop.',
       },
       bevel: {
         title: '6. Bevel (blade at 45°, a single machine setup)',
