@@ -1,7 +1,9 @@
+import { useTranslation } from 'react-i18next';
 import {
-  SiGithub, SiGmail, SiInstagram, SiLetterboxd, SiMyanimelist, SiTrakt,
+  SiGithub, SiGmail, SiInstagram, SiLetterboxd, SiMyanimelist, SiRss, SiTrakt,
 } from 'react-icons/si';
 import { FaGraduationCap } from 'react-icons/fa';
+import { feedUrl } from '../../data/feeds';
 import styles from './styles.module.css';
 
 // `shape` evens out the glyphs: "wide" for short, wide logos and "badge" for
@@ -28,12 +30,19 @@ const networks = [
 ];
 
 function Social() {
+  const { t, i18n } = useTranslation();
+  // the posts' RSS feed of the current language goes last, after the networks
+  const links = [
+    ...networks,
+    { label: t('pages.posts.feed'), href: feedUrl(i18n.resolvedLanguage), Icon: SiRss },
+  ];
+
   return (
     <ul className={styles.social}>
-      {networks.map(({
+      {links.map(({
         label, href, Icon, shape,
       }) => (
-        <li key={label}>
+        <li key={href}>
           <a
             className={`${styles.icon} ${shape ? styles[shape] : ''}`}
             href={href}

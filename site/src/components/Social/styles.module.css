@@ -78,17 +78,30 @@
   }
 }
 
-/* keeps all seven icons on one row on small phones */
+/* keeps all eight icons on one row on small phones: 324px of icons from a 356px screen up */
 @media (max-width: 420px) {
   .social {
     --icon-size: 32px;
     --icon-wide: 38px;
     --icon-badge: 24px;
-    gap: 0.25rem 0.125rem;
+    gap: 0.25rem 0;
   }
 
   .icon {
     min-width: 2.5rem;
     padding-inline: 0.125rem;
+  }
+}
+
+/* and 8 × 36px = 288px, the content width of a 320px screen */
+@media (max-width: 355px) {
+  .social {
+    --icon-size: 30px;
+    --icon-wide: 32px;
+    --icon-badge: 22px;
+  }
+
+  .icon {
+    min-width: 2.25rem;
   }
 }
