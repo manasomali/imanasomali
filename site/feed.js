@@ -7,6 +7,7 @@ import postsMeta from './src/data/postsMeta.js';
 // into dist/ by `npm run build` and served by `npm run dev`. Items carry the summary, not
 // the body: bodies are React chunks. Keep the files at the root: a dist/posts/ folder
 // would make nginx's `try_files $uri/` take /posts as a directory instead of the app route.
+// src/data/feeds.js maps a language to its file for the app's links: keep the two in step.
 export const SITE_URL = 'https://manasomali.com';
 export const FEEDS = [
   { lang: 'en', locale: 'en', file: 'feed.xml' },

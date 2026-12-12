@@ -4,13 +4,11 @@ import PageDefault from '../../components/PageDefault';
 import Title from '../../components/Title';
 import PostCard from '../../components/PostCard';
 import posts from '../../data/posts';
+import { feedUrl } from '../../data/feeds';
 import styles from './styles.module.css';
 
 // newest first; dates are YYYY-MM-DD, so they sort as strings
 const sortedPosts = [...posts].sort((a, b) => b.date.localeCompare(a.date));
-
-// one feed per language, written by feed.js at build time
-const feedUrl = (lng) => (lng === 'pt' ? '/feed.pt.xml' : '/feed.xml');
 
 function Posts() {
   const { t, i18n } = useTranslation();
