@@ -40,25 +40,20 @@ const GALLERY = [
   { key: 'catDoor', src: catDoor, ...PORTRAIT },
   { key: 'catTest', src: catTest, ...PORTRAIT },
 ];
-// the raw pieces as they came from the cutting shop: a small file, shown at its own size
+// the raw pieces as they came from the cutting shop, closing the cutting sequence
 const RAW_PARTS_PHOTO = {
-  key: 'rawParts', src: rawParts, width: 167, height: 223, native: true,
+  key: 'rawParts', src: rawParts, width: 689, height: 919,
 };
 
 // A photo linked to its full-size file. `text` holds its alt and caption; `lazy` is off for
-// the one that opens the post, which is on screen from the start. A `native` photo keeps its
-// own pixel size instead of filling the column.
+// the one that opens the post, which is on screen from the start.
 function Photo({
   photo: {
-    src, width, height, native = false,
+    src, width, height,
   }, text, lazy = true,
 }) {
   return (
-    <figure
-      className={styles.photo}
-      data-size={native ? 'native' : undefined}
-      style={native ? { '--photo-width': `${width}px` } : undefined}
-    >
+    <figure className={styles.photo}>
       <a href={src}>
         <img
           src={src}
