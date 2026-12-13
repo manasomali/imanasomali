@@ -4,6 +4,7 @@ import { intlLocale } from '../../i18n';
 import DataTable from '../../components/DataTable';
 import Figure from '../../components/Figure';
 import Link from '../../components/Link';
+import Photo from '../../components/Photo';
 import {
   Assembly, CutPlan, Legend, Profile, WallLayout,
 } from './diagrams';
@@ -44,30 +45,6 @@ const GALLERY = [
 const RAW_PARTS_PHOTO = {
   key: 'rawParts', src: rawParts, width: 689, height: 919,
 };
-
-// A photo linked to its full-size file. `text` holds its alt and caption; `lazy` is off for
-// the one that opens the post, which is on screen from the start.
-function Photo({
-  photo: {
-    src, width, height,
-  }, text, lazy = true,
-}) {
-  return (
-    <figure className={styles.photo}>
-      <a href={src}>
-        <img
-          src={src}
-          alt={text.alt}
-          width={width}
-          height={height}
-          loading={lazy ? 'lazy' : undefined}
-          decoding="async"
-        />
-      </a>
-      <figcaption>{text.caption}</figcaption>
-    </figure>
-  );
-}
 
 // Links at the end of some notes: the countersink bit is only an example, the others are
 // items of the cost list

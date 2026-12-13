@@ -46,34 +46,12 @@
   font-size: var(--text-sm);
 }
 
-/* Photos of the finished wall: single ones in the text column, the portrait ones in a grid
-   three to a row (two on phones). */
+/* The portrait photos of the finished wall, in a grid three to a row (two on phones); the
+   single ones sit in the text column. */
 .gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem 1rem;
-}
-
-.photo {
-  margin: 0;
-}
-
-.photo a {
-  display: block;
-}
-
-.photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius);
-}
-
-.photo figcaption {
-  margin-top: 0.5rem;
-  color: var(--muted);
-  font-size: var(--text-sm);
-  line-height: 1.5;
 }
 
 @media (max-width: 640px) {

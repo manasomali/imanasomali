@@ -63,8 +63,12 @@
             "title": "Posts",
             "intro": "Writing about personal projects, ideas and things I have been making.",
             "feed": "RSS feed",
-            "tags": {"diy": "DIY", "woodworking": "Woodworking"},
+            "tags": {"diy": "DIY", "keyboards": "Keyboards", "woodworking": "Woodworking"},
             "items": {
+                "teclados": {
+                    "title": "My four keyboards",
+                    "summary": "A daily keyboard, an Alice and two splits I soldered myself: what each one cost, which I prefer and what I still haven’t managed to learn."
+                },
                 "playground-gatos": {
                     "title": "Modular cat wall playground",
                     "summary": "A DIY marine plywood project: 14 platforms and 2 houses hung on French cleat rails, all cut from a single 220 × 160 cm sheet. With photos of the result, the parts list, cutting plan and sequence, assembly order and costs."
