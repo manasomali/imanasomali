@@ -1,0 +1,8 @@
+.intro {
+  font-size: var(--text-lg);
+}
+
+.note {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}

@@ -9,6 +9,11 @@
 // (feed.js), and src/data/posts.js adds the lazy bodies for the app.
 const postsMeta = [
   {
+    slug: 'teclados',
+    date: '2026-12-13',
+    tags: ['diy', 'keyboards'],
+  },
+  {
     slug: 'playground-gatos',
     date: '2026-11-08',
     tags: ['diy', 'woodworking'],

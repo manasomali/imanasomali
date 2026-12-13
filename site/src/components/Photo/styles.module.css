@@ -1,0 +1,22 @@
+.photo {
+  margin: 0;
+}
+
+/* only the link around the image: a link in the caption stays inline */
+.photo > a {
+  display: block;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.photo figcaption {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
