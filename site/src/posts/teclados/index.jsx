@@ -15,15 +15,13 @@ import styles from './styles.module.css';
 
 // Photos of the post, with the files' own width and height so the page keeps their space
 // before they load. Their alt and caption are in copy.<lang>.photos.
-const LANDSCAPE = { width: 1221, height: 919 };
-const PORTRAIT = { width: 692, height: 919 };
 const PHOTOS = {
-  cover: { src: cover, ...PORTRAIT },
-  eYooso: { src: eYooso, ...LANDSCAPE },
-  alice: { src: alice, ...LANDSCAPE },
-  splits: { src: splits, ...PORTRAIT },
-  cheapino: { src: cheapino, ...LANDSCAPE },
-  totem: { src: totem, ...PORTRAIT },
+  cover: { src: cover, width: 692, height: 650 },
+  eYooso: { src: eYooso, width: 1115, height: 605 },
+  alice: { src: alice, width: 1180, height: 440 },
+  splits: { src: splits, width: 692, height: 425 },
+  cheapino: { src: cheapino, width: 1170, height: 460 },
+  totem: { src: totem, width: 905, height: 470 },
   position: { src: position, width: 692, height: 234 },
 };
 
